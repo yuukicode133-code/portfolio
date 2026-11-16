@@ -20,7 +20,7 @@
 .p-fv {
   position: relative;
   overflow-inline: clip; // 円弧の見切れを実現
-  min-height: 100svh; // 画面の高さいっぱい(svh: モバイルのバー考慮)
+  min-height: calc(var(--vh-unit) * 100); // 画面の高さいっぱい(JSで固定した高さ。バー伸縮でガタつかないように)
   display: flex;
   flex-direction: column;
   justify-content: center;

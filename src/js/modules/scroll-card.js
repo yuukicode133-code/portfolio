@@ -2,6 +2,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
+// モバイルのバー伸縮(高さだけのリサイズ)で refresh() が走らないようにする
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 // ============================================================
 // .p-top-works__card のスクロール連動アニメーション
@@ -11,26 +13,30 @@ gsap.registerPlugin(ScrollTrigger);
 
   const cardWrappers = gsap.utils.toArray(".p-top-works__card");
 
-  cardWrappers.forEach((wrapper, i) => {
-    const card = wrapper.querySelector(".p-top-works__card-wrapper");
+  // prefers-reduced-motion: reduce の時は縮小アニメーションを止める
+  const mm = gsap.matchMedia();
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    cardWrappers.forEach((wrapper, i) => {
+      const card = wrapper.querySelector(".p-top-works__card-wrapper");
 
-    // ============================
-    // 最後のカード以外:次のカードが来たら縮む
-    // ============================
-    if (i < cardWrappers.length - 1) {
-      const nextWrapper = cardWrappers[i + 1];
+      // ============================
+      // 最後のカード以外:次のカードが来たら縮む
+      // ============================
+      if (i < cardWrappers.length - 1) {
+        const nextWrapper = cardWrappers[i + 1];
 
-      gsap.to(card, {
-        scale: 0.95,
-        opacity: 0.7,
-        scrollTrigger: {
-          trigger: nextWrapper,
-          start: "top bottom",   // 次のwrapperの上端が画面下端に来たら開始
-          end: "top center",     // 次のwrapperの上端が画面中央に来たら完了
-          scrub: true,           // ★ スクロール量に連動して滑らかに変化
-        },
-      });
-    }
+        gsap.to(card, {
+          scale: 0.95,
+          opacity: 0.7,
+          scrollTrigger: {
+            trigger: nextWrapper,
+            start: "top bottom",   // 次のwrapperの上端が画面下端に来たら開始
+            end: "top center",     // 次のwrapperの上端が画面中央に来たら完了
+            scrub: true,           // ★ スクロール量に連動して滑らかに変化
+          },
+        });
+      }
+    });
   });
 })();
 

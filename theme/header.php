@@ -8,6 +8,27 @@
   <script>
     document.documentElement.classList.add("js");
   </script>
+  <script>
+    // アプリ内ブラウザ(WKWebView)ではバーの伸縮で svh/vh が変わるため、
+    // 読み込み時のビューポート高さを --vh-locked に固定する。更新は幅が変わった時(回転など)のみ。
+    (function lockViewportHeight() {
+      const root = document.documentElement;
+      const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+      let lastWidth = window.innerWidth;
+
+      const set = () => {
+        root.style.setProperty("--vh-locked", `${window.innerHeight * 0.01}px`);
+      };
+      set();
+
+      window.addEventListener("resize", () => {
+        // タッチ端末で高さだけ変わった = バーの伸縮なので無視する
+        if (isTouch && window.innerWidth === lastWidth) return;
+        lastWidth = window.innerWidth;
+        set();
+      });
+    })();
+  </script>
 
   
   <?php wp_head(); ?>

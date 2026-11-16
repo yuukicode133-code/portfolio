@@ -17,8 +17,11 @@ $section-padding-bottom: 0;
 
 // --- カードラッパーの高さ計算用 ---
 $card-count: 3;
-$card-wrapper-height: 100svh;
-$card-wrapper-height-sp: clamp(65svh, calc(65svh + 10svh * (100vw - 390px) / 377px), 75svh); // SP時のカードのwrapperの高さ,767~390で可変(50svh
+$vh: var(--vh-unit); // 1vh 相当(JS で固定した値。tokens 参照)
+$card-wrapper-height: calc(#{$vh} * 100);
+// SP時のカードのwrapperの高さ。767~390で 65〜75vh 相当に可変。
+// 実際の値は .p-top-works-section 内の --card-wrapper-height-sp で定義(@supports で切り替えるため)
+$card-wrapper-height-sp: var(--card-wrapper-height-sp);
 // $card-wrapper-height-sp: 70svh; // SP時のカードのwrapperの高さ,767~390で可変(50svh
 $works-contents-margin-top: var(--space-40);
 
@@ -50,7 +53,21 @@ $p-top-works__contents-row-gap: var(--space-24);
 // ============================================================
 
 .p-top-works-section {
-  --sticky-top: calc(var(--header-height) + (100vh - var(--header-height) - var(--card-height)) / 2);
+  --sticky-top: calc(var(--header-height) + (#{$card-wrapper-height} - var(--header-height) - var(--card-height)) / 2);
+
+  // SP時のカードwrapperの高さ。
+  // 「長さ÷長さ」の計算に非対応のブラウザでは clamp() が無効になる。
+  // var() を含む値は計算時に無効化されて height: auto 等に崩れるため、
+  // 非対応ブラウザ用に中間値を置き、対応ブラウザのみ @supports で clamp() に切り替える。
+  --card-wrapper-height-sp: calc(#{$vh} * 70);
+
+  @supports (width: calc(1px * (100vw - 1px) / 1px)) {
+    --card-wrapper-height-sp: clamp(
+      calc(#{$vh} * 65),
+      calc(#{$vh} * 65 + #{$vh} * 10 * (100vw - 390px) / 377px),
+      calc(#{$vh} * 75)
+    );
+  }
 
   position: relative;
   padding-top: $section-padding-top; // l-sectionとぶつかるけど、floccsの読み込み順により問題なく動作する
@@ -290,7 +307,9 @@ $p-top-works__contents-row-gap: var(--space-24);
         background-color: var(--color-accent);
 
         .p-top-works__card-image img {
-          transform: scale(1.03);
+          @media (prefers-reduced-motion: no-preference) {
+            transform: scale(1.03);
+          }
         }
         .p-top-works__card-title {
           color: var(--color-bg-main);
@@ -305,7 +324,10 @@ $p-top-works__contents-row-gap: var(--space-24);
   
           &::after {
             border-color: var(--color-bg-main);
-            transform: translateX(0.5em) rotate(45deg);
+
+            @media (prefers-reduced-motion: no-preference) {
+              transform: translateX(0.5em) rotate(45deg);
+            }
           }
         }
       }
