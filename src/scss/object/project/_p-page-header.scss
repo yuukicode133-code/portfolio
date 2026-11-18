@@ -12,12 +12,21 @@
 }
 .p-page-header__title {
   font-size: var(--fs-h1);
+
+  @include mq(sp) {
+    font-size: var(--fs-h2);
+  }
 }
 .p-page-header__lead {
   max-width: 40rem;
   line-height: var(--lh-body);
   color: var(--color-text-muted); 
   margin-top: var(--space-48);
+
+  @include mq(sp) {
+    width: 100%; 
+    max-width: 100%;
+  }
 }
 // __arc の具体配置は Phase 7 の円弧モチーフ全体判断と合わせて確定。
 // 今は c-arc 既定 + 必要なら位置上書きのみ。

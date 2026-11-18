@@ -8,7 +8,7 @@
           <span class="c-section-title__en p-page-header__title">confirm</span>
           <span class="c-section-title__ja">入力内容のご確認</span>
         </h1>
-      <p class="p-page-header__lead">送信前の最終確認です。内容をご確認のうえ、よろしければ送信してください。<br />修正が必要な場合は「修正する」から入力画面に戻れます。</p>
+      <p class="p-page-header__lead">送信前の最終確認です。内容をご確認の上、よろしければ送信してください。<br />修正が必要な場合は「修正する」から入力画面に戻れます。</p>
     </div>
   </div>
 

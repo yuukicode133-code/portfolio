@@ -72,11 +72,11 @@
   }
 }
 .p-contact-thanks__card-thumb {
-  aspect-ratio: 16 / 10;
   width: 100%;
+  height: auto;
   margin-bottom: var(--space-16);
-  object-fit: cover;                    // 画像比がズレても枠に収める
-  background-color: var(--color-border);// 読み込み前/失敗時のプレースホルダ
+  object-fit: cover;                    
+  background-color: var(--color-border);
   border-radius: var(--radius-sm);
 }
 .p-contact-thanks__card-label {
@@ -142,15 +142,19 @@
   font-size: var(--fs-small);              
   letter-spacing: 0.08em;
   color: var(--color-text-muted);
+  text-transform: uppercase;
 }
 .p-contact-thanks__link-card-title { 
   font-weight: var(--fw-bold); 
+  text-transform: uppercase;
 }
 .p-contact-thanks__link-card-desc {
   font-size: var(--fs-small);              
   color: var(--color-text-muted);
+  text-transform: uppercase;
 }
 .p-contact-thanks__link-card-more {
   margin-top: var(--space-8);
   font-size: var(--fs-small);            
+  text-transform: uppercase;
 }

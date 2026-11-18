@@ -33,6 +33,11 @@
   margin-top: var(--space-24);
   max-width: 42em;
   color: var(--color-text-muted);
+
+  @include mq(sp) {
+    width: 100%; 
+    max-width: 100%;
+  }
 }
 
 // ---- SUB(対応可能な内容 / AIとの向き合い方)----
@@ -60,9 +65,14 @@
 // ---- スキル(案A:縦積み・罫と余白で束ねる)----
 .p-about__skills {
   margin-top: var(--space-24);
+
 }
 .p-about__skill {
   padding-block: var(--space-32);
+
+  @include mq(sp) {
+    padding-block: var(--space-16);
+  }
 }
 .p-about__skill + .p-about__skill {
   border-top: var(--border-width) solid var(--color-border);
@@ -150,6 +160,11 @@
 // =====================================
 .p-about__github {
   margin-top: var(--space-20);
+
+  @include mq(sp) {
+    text-align: center; 
+    margin-top: var(--space-48);
+  }
 }
 // ---- メタ情報(dl:項目名↔値の左右対応。confirm と同じ作法)----
 .p-about__meta {
@@ -161,6 +176,10 @@
   align-items: center;
   gap: var(--space-24);
   padding-block: var(--space-24);
+
+  @include mq(sp) {
+     grid-template-columns: 1fr;
+  }
 }
 .p-about__meta-row + .p-about__meta-row {
   border-top: var(--border-width) solid var(--color-border);
@@ -191,12 +210,21 @@
 // 中身のペアは c-point(Component)。ここはリスト・番号・余白だけ持つ。
 .p-about__points {
   margin-top: var(--space-96);
+
+  @include mq(sp) {
+   margin-top: var(--space-128); 
+  }
 }
 .p-about__point-list {
   display: grid;      // gap を効かせるため
   gap: var(--space-64);
   margin-top: var(--space-40);
   counter-reset: point; // カウンターリセット
+
+  @include mq(sp) {
+    margin-top: var(--space-56); 
+    gap: var(--space-80);
+  }
 }
 
 .p-about__point-button {

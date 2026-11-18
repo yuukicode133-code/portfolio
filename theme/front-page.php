@@ -57,13 +57,19 @@
           <article class="p-top-works__card">
             <div class="p-top-works__card-wrapper">
               <div class="p-top-works__card-image">
-                <img src="<?php echo get_template_directory_uri() ?>/img/portfolio.webp" alt="ポートフォリオサイトのサムネイル画像" width="1978" height="1930" />
+                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/portfolio.webp' ); ?>"
+                     alt="ポートフォリオサイトのサムネイル画像" width="3226" height="1836" loading="lazy" decoding="async" 
+                     srcset="<?php echo esc_url( get_template_directory_uri() . '/img/portfolio-720.webp' ); ?> 720w,
+                             <?php echo esc_url( get_template_directory_uri() . '/img/portfolio-1063.webp' ); ?> 1063w,
+                             <?php echo esc_url( get_template_directory_uri() . '/img/portfolio-1320.webp' ); ?> 1320w,
+                             <?php echo esc_url( get_template_directory_uri() . '/img/portfolio-1640.webp' ); ?> 1640w"
+                     sizes="(min-width: 1330px) 817px, (min-width: 768px) 62vw, calc(100vw - 50px)"
+                 />
               </div>
               <div class="p-top-works__card-content">
                 <h3 class="p-top-works__card-title">ポートフォリオサイト</h3>
                 <ul class="p-top-works__card-tags">
                   <li class="p-top-works__card-tag">WordPress</li>
-                  <li class="p-top-works__card-tag">Portfolio</li>
                 </ul>
                 <a class="p-top-works__card-link" href="<?php echo esc_url( home_url( '/about/' ) ); ?>#about-this-site">詳細を見る</a>
               </div>
@@ -72,14 +78,22 @@
 
           <!-- wp -->
           <?php 
-           $wp_img = get_the_post_thumbnail_url(46, 'full');
+           $wp_img_id = get_post_thumbnail_id(46);
            $wp_title = get_the_title(46);
            $wp_url = get_the_permalink(46);
           ?>
           <article  class="p-top-works__card">
             <div class="p-top-works__card-wrapper">
               <div class="p-top-works__card-image">
-                  <img src="<?php echo esc_url($wp_img); ?>" alt="ポートフォリオサイトのサムネイル画像" width="1892" height="1076">
+                  <?php if($wp_img_id){
+                    echo wp_get_attachment_image($wp_img_id, 'full', false,
+                    array(
+                      'sizes' => '(min-width: 1330px) 817px, (min-width: 768px) 62vw, calc(100vw - 50px)',
+                      'alt' => 'wordpressサイトのサムネイル画像',
+                      'loading' => 'lazy',
+                    ));
+                  }
+                  ?>
               </div>
               <div class="p-top-works__card-content">
                 <h3 class="p-top-works__card-title"><?php echo esc_html($wp_title); ?></h3>
@@ -100,14 +114,22 @@
 
           <!-- green -->
           <?php 
-           $green_img = get_the_post_thumbnail_url(32, 'full');
+           $green_img_id = get_post_thumbnail_id(32);
            $green_title = get_the_title(32);
            $green_url = get_the_permalink(32);
           ?>
           <article   class="p-top-works__card">
             <div class="p-top-works__card-wrapper">
               <div class="p-top-works__card-image">
-                  <img src="<?php echo esc_url($green_img); ?>" alt="ポートフォリオサイトのサムネイル画像" width="1892" height="1076">
+                  <?php if($green_img_id){
+                    echo wp_get_attachment_image($green_img_id, 'full', false,
+                    array(
+                      'sizes' => '(min-width: 1330px) 817px, (min-width: 768px) 62vw, calc(100vw - 2rem)',
+                      'alt' => 'green架空のデザイナーのポートフォリオサイトのサムネイル画像',
+                      'loading' => 'lazy',
+                    ));
+                  }
+                  ?>
               </div>
               <div class="p-top-works__card-content">
                 <h3 class="p-top-works__card-title"><?php echo esc_html($green_title); ?></h3>
@@ -217,25 +239,8 @@
       </h2>
 
       <div class="p-about-section__contents">
-        <p class="p-about-section__lead">奈良在住のコーダー。いち使い手として「こうだったら面白い」「これがあれば助かる」と感じたことを、実際に形にしてきました。前職の動画編集では、当時自分も求職者だったからこそ、「見る人がこの施設で働きたいと思えるか」を基準に素材を選んでいました。動画編集を入り口に、今はWeb制作でその感覚を形にしています。</p>
-
-        <!-- <ul class="p-about-section__stats">
-          <li class="p-about-section__stat u-fade-up js-fade">
-            <span class="p-about-section__stat-value">350<span class="p-about-section__stat-unit">日+</span></span>
-            <span class="p-about-section__stat-label">学習ログ連続投稿</span>
-          </li>
-          <li class="p-about-section__stat u-fade-up js-fade">
-            <span class="p-about-section__stat-value">8<span class="p-about-section__stat-unit">サイト</span></span>
-            <span class="p-about-section__stat-label">制作サイト数</span>
-          </li>
-          <li class="p-about-section__stat u-fade-up js-fade">
-            <span class="p-about-section__stat-value">29<span class="p-about-section__stat-unit">本</span></span>
-            <span class="p-about-section__stat-label">動画編集納品</span>
-          </li>
-        </ul> -->
-
+        <p class="p-about-section__lead">奈良在住のコーダー。いち当事者として「こうだったら面白い」「これがあれば助かる」と感じたことを、実際に形にしてきました。前職の動画編集では、当時自分も求職者だったからこそ、「見る人がこの施設で働きたいと思えるか」を基準に素材を選んでいました。動画編集を入り口に、今はWeb制作でその感覚を形にしています。</p>
         <div class="p-about-section__ai">
-          <!-- <h3 class="p-about-section__ai-heading">AIとの向き合い方</h3> -->
           <p class="p-about-section__ai-text">制作にはAIも使いますが、最終的な判断は自分で持つ——その線だけは崩さないようにしています。</p>
         </div>
         <a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"  class="c-arrow-link c-arrow-link--next p-about-section__more">私についてもっと知る</a>
@@ -256,7 +261,7 @@
 
         <div class="p-contact__lead">
           <p>ポートフォリオをご覧いただき、ありがとうございます。</p>
-          <p>面談のご依頼やご相談などございましたら、お問い合わせフォームよりご連絡ください。2営業日以内にご返信いたします。</p>
+          <p>面談のご依頼やご相談などございましたら、お問い合わせフォームよりご連絡ください。2営業日以内に返信いたします。</p>
         </div>
 
         <a class="c-arrow-link c-arrow-link--next p-contact__button" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">お問い合わせ</a>

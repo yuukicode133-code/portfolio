@@ -18,33 +18,33 @@
               <?php foreach ($categories as $category) : ?>
                 <?php echo esc_html($category->name); ?>
               <?php endforeach; ?>
-            <?php endif; ?>
             </p>
-            <!-- 案件名(ACF)。page-header の見出しサイズを流用 -->
-            <h1 class="p-page-header__title p-single__title"><?php the_title(); ?></h1>
-            <!-- 短い概要(ACF: 1〜2行の肩書き的短文)。詳細は下のセクションで語る -->
-            <p class="p-page-header__lead"><?php echo esc_html(get_the_excerpt()); ?></p>
+          <?php endif; ?>
+          <!-- 案件名(ACF)。page-header の見出しサイズを流用 -->
+          <h1 class="p-page-header__title p-single__title"><?php the_title(); ?></h1>
+          <!-- 短い概要(ACF: 1〜2行の肩書き的短文)。詳細は下のセクションで語る -->
+          <p class="p-page-header__lead"><?php echo esc_html(get_the_excerpt()); ?></p>
 
-            <div class="p-single__actions">
-              <!-- サイトを見る=枠線ボタン(c-button--secondary)。外部リンクは別タブ + a11y 明示 -->
-              <?php 
-              $site_url = get_field('single-url');
-              if ($site_url) : ?>
-                <a class="c-button c-button--secondary" href="<?php echo esc_url($site_url); ?>" target="_blank" rel="noopener">
-                  サイトを見る<span class="u-hidden-visually">(新しいタブで開く)</span>
-                </a>
-              <?php endif; ?>
-              <!-- GitHub=矢印なし → 既存の枠線ボタン(c-button--secondary) -->
-              <?php $github_url = get_field('github-url');
-              if ($github_url) : ?>
-                <a class="c-button c-button--secondary" href="<?php echo esc_url($github_url); ?>" target="_blank" rel="noopener">
-                  GitHub<span class="u-hidden-visually">(新しいタブで開く)</span>
-                </a>
-              <?php endif; ?>
-            </div>
+          <div class="p-single__actions">
+            <!-- サイトを見る=枠線ボタン(c-button--secondary)。外部リンクは別タブ + a11y 明示 -->
+            <?php
+            $site_url = get_field('single-url');
+            if ($site_url) : ?>
+              <a class="c-button c-button--secondary" href="<?php echo esc_url($site_url); ?>" target="_blank" rel="noopener">
+                サイトを見る<span class="u-hidden-visually">(新しいタブで開く)</span>
+              </a>
+            <?php endif; ?>
+            <!-- GitHub=矢印なし → 既存の枠線ボタン(c-button--secondary) -->
+            <?php $github_url = get_field('github-url');
+            if ($github_url) : ?>
+              <a class="c-button c-button--secondary" href="<?php echo esc_url($github_url); ?>" target="_blank" rel="noopener">
+                GitHub<span class="u-hidden-visually">(新しいタブで開く)</span>
+              </a>
+            <?php endif; ?>
+          </div>
+        <?php endwhile; ?>
+      <?php endif; ?>
     </div>
-  <?php endwhile; ?>
-<?php endif; ?>
   </header>
 
   <!-- ===== メインビジュアル(まず惹きつける=モックアップを大きく先頭に)===== -->
@@ -55,18 +55,21 @@
       <!-- PCメイン(ACF: 画像)。大きく1枚 -->
       <div class="p-single__mockup u-fade-up js-fade">
         <?php
-        $img_pctop = get_field('img-pctop');
+        $img_pctop = get_field('img-pctop', false, false);
         $mov_pctop = get_field('mov-pctop');
 
-        if ($img_pctop) : ?>
-          <img src="<?php echo esc_url($img_pctop); ?>"
-            alt="<?php the_title(); ?>のPC表示のトップページ"
-            width="1600" height="1000">
-        <?php elseif ($mov_pctop) : ?>
+        if ($img_pctop) :
+          echo wp_get_attachment_image($img_pctop, 'full', false, [
+            'alt'           => get_the_title() . 'のPC表示のトップページ',
+            'sizes'         => '(min-width: 1330px) 1250px, calc(100vw - 2rem)',
+            'loading'       => 'eager',
+            'fetchpriority' => 'high',
+          ]);
+        elseif ($mov_pctop) : ?>
           <video src="<?php echo esc_url($mov_pctop); ?>"
             width="1600" height="1000"
             autoplay muted loop playsinline
-            aria-label="<?php the_title(); ?>のPC表示のトップページ"></video>
+            aria-label="<?php echo esc_attr(get_the_title()); ?>のPC表示のトップページ"></video>
         <?php endif; ?>
       </div>
 
@@ -74,34 +77,40 @@
       <div class="p-single__mockup-sub">
         <div class="p-single__mockup-item u-fade-up js-fade">
           <?php
-          $img_pcpage = get_field('img-pcpage');
+          $img_pcpage = get_field('img-pcpage', false, false);
           $mov_pcpage = get_field('mov-pcpage');
 
-          if ($img_pcpage) : ?>
-            <img src="<?php echo esc_url($img_pcpage); ?>"
-              alt="<?php the_title(); ?>のPC表示の下層ページ"
-              width="800" height="600">
-          <?php elseif ($mov_pcpage) : ?>
+          if ($img_pcpage) :
+            echo wp_get_attachment_image($img_pcpage, 'full', false, [
+              'alt'           => get_the_title() . 'のPC表示の下層ページ',
+              'sizes' => '(min-width: 1330px) 613px, (min-width: 768px) calc(50vw - 52px), calc(100vw - 2rem)',
+              'loading'       => 'lazy',
+              'fetchpriority' => 'auto',
+            ]);
+          elseif ($mov_pcpage) : ?>
             <video src="<?php echo esc_url($mov_pcpage); ?>"
               width="800" height="600"
               autoplay muted loop playsinline
-              aria-label="<?php the_title(); ?>のPC表示の下層ページ"></video>
+              aria-label="<?php echo esc_attr(get_the_title()); ?>のPC表示の下層ページ"></video>
           <?php endif; ?>
         </div>
         <div class="p-single__mockup-item u-fade-up js-fade">
           <?php
-          $img_sp = get_field('img-sp');
+          $img_sp = get_field('img-sp', false, false);
           $mov_sp = get_field('mov-sp');
 
-          if ($img_sp) : ?>
-            <img src="<?php echo esc_url($img_sp); ?>"
-              alt="<?php the_title(); ?>のスマートフォン表示"
-              width="600" height="900">
-          <?php elseif ($mov_sp) : ?>
+          if ($img_sp) :
+            echo wp_get_attachment_image($img_sp, 'full', false, [
+              'alt'           => get_the_title() . 'のスマートフォン表示',
+              'sizes'         => '(min-width: 768px) 605px, calc(100vw - 2rem)',
+              'loading'       => 'lazy',
+              'fetchpriority' => 'auto',
+            ]);
+          elseif ($mov_sp) : ?>
             <video src="<?php echo esc_url($mov_sp); ?>"
               width="600" height="900"
               autoplay muted loop playsinline
-              aria-label="<?php the_title(); ?>のスマートフォン表示"></video>
+              aria-label="<?php echo esc_attr(get_the_title()); ?>のスマートフォン表示"></video>
           <?php endif; ?>
         </div>
       </div>
@@ -139,15 +148,20 @@
             <?php $stack = get_the_tags(); ?>
             <!-- 使用技術タグ(ACF: 繰り返し = タグ)。About STACK と見た目を揃える -->
             <ul class="p-single__stack">
-              <?php foreach ($stack as $item) : ?>
-                <li class="p-single__stack-tag"><?php echo esc_html($item->name); ?></li>
-              <?php endforeach; ?>
+              <?php if ($stack): ?>
+              <?php usort($stack, function ($a, $b) {
+                return $a->term_id - $b->term_id;
+              }); ?>
+                <?php foreach ($stack as $item) : ?>
+                  <li class="p-single__stack-tag"><?php echo esc_html($item->name); ?></li>
+                <?php endforeach; ?>
+              <?php endif; ?>
             </ul>
           </dd>
         </div>
         <div class="p-single__meta-row">
           <dt class="p-single__meta-term">Term</dt>
-          <dd class="p-single__meta-desc"><?php echo esc_html(get_field('term'))?></dd>
+          <dd class="p-single__meta-desc"><?php echo esc_html(get_field('term')) ?></dd>
         </div>
       </dl>
     </div>
@@ -183,13 +197,13 @@
         <!-- 前後は WP の previous/next_post_link に対応する枠 -->
         <?php $previous_post = get_previous_post(); ?>
         <?php if ($previous_post) : ?>
-        <a class="c-arrow-link c-arrow-link--prev p-single__pager-prev" href="<?php echo esc_url(get_permalink($previous_post->ID)); ?>">前の実績へ</a>
+          <a class="c-arrow-link c-arrow-link--prev p-single__pager-prev" href="<?php echo esc_url(get_permalink($previous_post->ID)); ?>">前の実績へ</a>
         <?php endif; ?>
-        <a class="c-arrow-link c-arrow-link--up p-single__pager-index" href="<?php echo esc_url( home_url( '/works/' ) ); ?>">実績一覧へ戻る</a>
+        <a class="c-arrow-link c-arrow-link--up p-single__pager-index" href="<?php echo esc_url(home_url('/works/')); ?>">実績一覧へ戻る</a>
 
         <?php $next_post = get_next_post(); ?>
         <?php if ($next_post) : ?>
-        <a class="c-arrow-link c-arrow-link--next p-single__pager-next" href="<?php echo esc_url(get_permalink($next_post->ID)); ?>">次の実績へ</a>
+          <a class="c-arrow-link c-arrow-link--next p-single__pager-next" href="<?php echo esc_url(get_permalink($next_post->ID)); ?>">次の実績へ</a>
         <?php endif; ?>
       </div>
     </div>

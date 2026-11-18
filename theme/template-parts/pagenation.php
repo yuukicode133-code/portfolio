@@ -18,8 +18,8 @@ $settings = array(
     'show_dots' => true,                // 省略記号（…）を表示するか
     'prev_text' => '&lt;',              // 前ページのテキスト
     'next_text' => '&gt;',              // 次ページのテキスト
-    'first_text' => '<<',          // 最初ページのテキスト
-    'last_text' => '>>',           // 最後ページのテキスト
+    'first_text' => '&lt;&lt;',          // 最初ページのテキスト
+    'last_text' => '&gt;&gt;',           // 最後ページのテキスト
     'dots_text' => '…',                 // 省略記号のテキスト
     'container_class' => 'p-works__pagination',        // コンテナのクラス
     'list_class' => 'p-works__pagination-list',       // リストのクラス
@@ -39,9 +39,9 @@ if ($max_page <= 1) {
     if ($settings['show_single_page']) {
         ?>
         <div class="<?php echo esc_attr($settings['container_class']); ?>">
-            <div class="<?php echo esc_attr($settings['list_class']); ?>">
+            <nav class="<?php echo esc_attr($settings['list_class']); ?>" aria-label="ページ送り">
                 <span class="<?php echo esc_attr($settings['item_class'] . ' ' . $settings['current_class']); ?>">1</span>
-            </div>
+            </nav>
         </div>
         <?php
     }
@@ -51,16 +51,16 @@ if ($max_page <= 1) {
 // 2ページ以上の場合の処理
 ?>
 <div class="<?php echo esc_attr($settings['container_class']); ?>">
-    <div class="<?php echo esc_attr($settings['list_class']); ?>">
+    <nav class="<?php echo esc_attr($settings['list_class']); ?>" aria-label="ページ送り">
         <?php
         // 最初へボタン（条件付き表示）
         if ($settings['show_first_last'] && $max_page > $settings['first_last_threshold'] && $paged > 1) {
-            echo '<a href="' . get_pagenum_link(1) . '" class="' . esc_attr($settings['item_class'] . ' ' . $settings['first_class']) . '" title="最初のページへ"><span>' . $settings['first_text'] . '</span></a>';
+            echo '<a href="' . get_pagenum_link(1) . '" class="' . esc_attr($settings['item_class'] . ' ' . $settings['first_class']) . '" title="最初のページへ" aria-label="最初のページへ"><span>' . $settings['first_text'] . '</span></a>';
         }
 
         // 前のページリンク
         if ($paged > 1) {
-            echo '<a href="' . get_pagenum_link($paged - 1) . '" class="' . esc_attr($settings['item_class'] . ' ' . $settings['prev_class']) . '" title="前のページへ"><span>' . $settings['prev_text'] . '</span></a>';
+            echo '<a href="' . get_pagenum_link($paged - 1) . '" class="' . esc_attr($settings['item_class'] . ' ' . $settings['prev_class']) . '" title="前のページへ" aria-label="前のページへ"><span>' . $settings['prev_text'] . '</span></a>';
         }
 
         // ページ番号表示ロジック
@@ -80,9 +80,9 @@ if ($max_page <= 1) {
         // 現在のページ周辺を表示
         for ($i = $start_page; $i <= $end_page; $i++) {
             if ($i == $paged) {
-                echo '<span class="' . esc_attr($settings['item_class'] . ' ' . $settings['current_class']) . '">' . $i . '</span>';
+                echo '<span class="' . esc_attr($settings['item_class'] . ' ' . $settings['current_class']) . '" aria-current="page">' . $i . '</span>';
             } else {
-                echo '<a href="' . get_pagenum_link($i) . '" class="' . esc_attr($settings['item_class']) . '">' . $i . '</a>';
+                echo '<a href="' . get_pagenum_link($i) . '" class="' . esc_attr($settings['item_class']) . '" aria-label="ページ ' . $i . ' へのリンク" aria-current="page">' . $i . '</a>';
             }
         }
 
@@ -98,13 +98,13 @@ if ($max_page <= 1) {
 
         // 次のページリンク
         if ($paged < $max_page) {
-            echo '<a href="' . get_pagenum_link($paged + 1) . '" class="' . esc_attr($settings['item_class'] . ' ' . $settings['next_class']) . '" title="次のページへ"><span>' . $settings['next_text'] . '</span></a>';
+            echo '<a href="' . get_pagenum_link($paged + 1) . '" class="' . esc_attr($settings['item_class'] . ' ' . $settings['next_class']) . '" title="次のページへ" aria-label="次のページへ"><span>' . $settings['next_text'] . '</span></a>';
         }
 
         // 最後へボタン（条件付き表示）
         if ($settings['show_first_last'] && $max_page > $settings['first_last_threshold'] && $paged < $max_page) {
-            echo '<a href="' . get_pagenum_link($max_page) . '" class="' . esc_attr($settings['item_class'] . ' ' . $settings['last_class']) . '" title="最後のページへ"><span>' . $settings['last_text'] . '</span></a>';
+            echo '<a href="' . get_pagenum_link($max_page) . '" class="' . esc_attr($settings['item_class'] . ' ' . $settings['last_class']) . '" title="最後のページへ" aria-label="最後のページへ"><span>' . $settings['last_text'] . '</span></a>';
         }
         ?>
-    </div>
+    </nav>
 </div>

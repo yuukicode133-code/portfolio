@@ -17,14 +17,13 @@
         <span class="c-section-title__ja">私について</span>
       </h1>
       <p class="p-page-header__lead">
-        奈良在住のコーダー。動画編集を入り口にWeb制作へ。いち当事者として「こうだったら面白い」「これがあれば助かる」と感じたことを、実際に形にしてきました。<br>しかし自分が当事者になれない"相手"については、これから挑戦していく領域になります。当事者の声や基準を一つずつ学びながら、想像の精度を上げていきたいと思っています。学習の記録はXに毎日残しています。ゲーム・音楽・小説が好きです。
+        奈良在住のコーダー。動画編集を入り口にWeb制作へ。いち当事者として「こうだったら面白い」「これがあれば助かる」と感じたことを、実際に形にしてきました。<br>しかし自分が当事者になれない&quot;相手&quot;については、これから挑戦していく領域です。当事者の声や基準を一つずつ学びながら、想像の精度を上げていきたいと思っています。学習の記録はXに毎日残しています。ゲーム・音楽・小説が好きです。
       </p>
     </div>
   </header>
 
-  <section class="l-section" aria-labelledby="approach-title">
+  <section class="l-section" aria-labelledby="background-title">
     <div class="l-inner">
-
       <div class="p-about__head u-fade-up js-fade">
         <span class="p-about__num" aria-hidden="true">01</span>
         <h2 class="c-section-title">
@@ -32,8 +31,8 @@
           <span id="background-title" class="c-section-title__ja">背景</span>
         </h2>
         <p class="p-about__lead">
-          前職の動画編集では、介護施設や保育園の紹介動画を6ヶ月で29本納品しました。台本に指定のない場面でも、「見る人がこの施設で働きたいと思えるか」を基準に素材を取捨選択していました。当時、自分自身も仕事を探している立場でした。求職者として、固いインタビューだけでなく、スタッフ同士の自然なやり取りや笑顔の場面があれば、働く場所の雰囲気がつかめて助かる——そう感じたから、自分の判断でカットを選んでいました。
-          業務委託先の選考では、WordPressのテスト課題を3週間で納品して一発で合格し、その後LPの実案件を受注・納品しました。関連スクールから講師のオファーもいただきましたが、当時の自分の技術力では受講生のコードをその場で読み解いて直しきれないと判断し、辞退しています。できること・できないことを自分で見極めることが、現場で信頼を得る前提だと考えているためです。
+          前職の動画編集では、介護施設や保育園の紹介動画を6か月で29本納品しました。台本に指定のない場面でも、「見る人がこの施設で働きたいと思えるか」を基準に素材を取捨選択していました。当時、自分自身も仕事を探している立場でした。求職者として、硬いインタビューだけでなく、スタッフ同士の自然なやり取りや笑顔の場面があれば、働く場所の雰囲気がつかめて助かる——そう感じたから、自分の判断でカットを選んでいました。
+          業務委託先の選考では、WordPressのテスト課題を3週間で納品して一回の挑戦で合格し、その後LPの実案件を受注・納品しました。(守秘義務のため非掲載)関連スクールから講師のオファーもいただきましたが、当時の自分の技術力では受講生のコードをその場で読み解いて直しきれないと判断し、辞退しています。できること・できないことを自分で見極めることが、現場で信頼を得る前提だと考えているためです。
         </p>
       </div>
     </div>
@@ -41,7 +40,6 @@
 
   <section class="l-section" aria-labelledby="approach-title">
     <div class="l-inner">
-
       <div class="p-about__head u-fade-up js-fade">
         <span class="p-about__num" aria-hidden="true">02</span>
         <h2 class="c-section-title">
@@ -64,7 +62,7 @@
             <ul class="p-about__skill-list">
               <li class="p-about__skill-item">Figmaのデザインカンプを読み取り、PC・スマホでHTML/SCSS実装ができます</li>
               <li class="p-about__skill-item">セマンティックなHTMLの選択と、見出し階層の設計ができます</li>
-              <li class="p-about__skill-item">FLOCSSによるCSS設計で、レイヤーの振り分けを判断しながら実装できます（今回が初めての本格導入）</li>
+              <li class="p-about__skill-item">FLOCSSによるCSS設計で、レイヤーの振り分けを判断しながら実装できます(今回が初めての本格導入)</li>
               <li class="p-about__skill-item">代替テキストやフォームのラベル関連付けは、基準を確認しながら実装しています</li>
               <li class="p-about__skill-item">WAI-ARIA・キーボード対応・コントラスト比は学習中です</li>
             </ul>
@@ -94,8 +92,8 @@
             <span class="p-about__skill-en">Tooling</span>
             <h4 class="p-about__skill-name">開発環境・ツール</h4>
             <ul class="p-about__skill-list">
-              <li class="p-about__skill-item">手順に沿ってVite環境を構築し、開発からビルドまで進められます（エラー対応は学習中です）</li>
-              <li class="p-about__skill-item">Gitによるバージョン管理とGitHubでのコード共有ができます（個人利用のみで、ブランチ運用やコンフリクト解消は未経験です）</li>
+              <li class="p-about__skill-item">手順に沿ってVite環境を構築し、開発からビルドまで進められます(エラー対応は学習中です)</li>
+              <li class="p-about__skill-item">Gitによるバージョン管理とGitHubでのコード共有ができます(個人利用のみで、ブランチ運用やコンフリクト解消は未経験です)</li>
               <li class="p-about__skill-item">Figmaでのデザインカンプ確認と、必要に応じた簡易な調整ができます</li>
             </ul>
           </div>
@@ -163,7 +161,7 @@
         </div>
         <div class="p-about__meta-row">
           <dt class="p-about__meta-term">design</dt>
-          <dd class="p-about__meta-desc">主役はテキストなので、それを邪魔しないよう画面はできるだけシンプルにしました。<br>ただ、シンプルすぎると質素で頼りない印象にもなります。そこで、操作したときに"活きる"ような手応えを持たせ、アクセントのオレンジをアクションのスポットライトとして使い、ホバーの動きと余白で印象を支えています。</dd>
+          <dd class="p-about__meta-desc">主役はテキストなので、それを邪魔しないよう画面はできるだけシンプルにしました。<br>ただ、シンプルすぎると質素で頼りない印象にもなります。そこで、操作したときに&quot;活きる&quot;ような手応えを持たせ、アクセントのオレンジをアクションのスポットライトとして使い、ホバーの動きと余白で印象を支えています。</dd>
         </div>
         <div class="p-about__meta-row">
           <dt class="p-about__meta-term">stack</dt>

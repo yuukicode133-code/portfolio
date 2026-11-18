@@ -85,7 +85,16 @@
         color: var(--color-white);
         border-color: var(--color-accent);
       }
-      &:hover::before { transform: translate(-50%,-50%) scale(1); }
+      &:hover::before { 
+        transform: translate(-50%,-50%) scale(1); 
+      }
+    }
+    &:focus-visible::before {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    &:focus-visible {
+      color: var(--color-white);
+      border-color: var(--color-accent);
     }
   }
 }
@@ -93,3 +102,7 @@
 @media (prefers-reduced-motion: reduce) {
   .c-button--secondary::before { transition: none; }
 }
+
+// ------------------------------------------------------------
+// focus-visible のスタイル
+// ------------------------------------------------------------

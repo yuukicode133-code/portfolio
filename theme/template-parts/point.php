@@ -14,6 +14,8 @@ foreach ($words as $i => $w) :
 
   $label = get_the_title() . 'のこだわりポイント' . $num;
   $mod   = ($i % 2 === 0) ? ' c-point__num--right' : '';
+
+  $point_id = get_field("point-{$w}_point-{$w}-img", false, false);
 ?>
   <li class="c-point u-fade-up js-fade">
     <?php if($img || $mov || $title || $main) : ?>
@@ -21,11 +23,16 @@ foreach ($words as $i => $w) :
     <?php endif; ?>
     <div class="c-point__figure">
       <?php if ($img) : ?>
-        <img class="c-point__img" src="<?php echo esc_url($img); ?>"
-             alt="<?php echo esc_attr($label); ?>" width="800" height="500">
+        <?php echo wp_get_attachment_image($point_id, 'full', false, [
+          'alt'           => $label,
+          'sizes' => '(min-width: 1330px) 605px, (min-width: 768px) calc(50vw - 60px), calc(100vw - 2rem)',
+          'loading'       => 'lazy',
+          'fetchpriority' => 'auto',
+          'class'         => 'c-point__img',
+        ]); ?>
       <?php elseif ($mov) : ?>
         <video class="c-point__img" src="<?php echo esc_url($mov); ?>"
-               width="800" height="500"
+               width="605" height="500"
                autoplay muted loop playsinline
                aria-label="<?php echo esc_attr($label); ?>"></video>
       <?php endif; ?>

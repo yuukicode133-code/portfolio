@@ -21,8 +21,7 @@ function writeHotFile() {
 
 export default defineConfig(({ command }) => ({
   root: 'src',
-  // dev（serve）時は '/'、本番ビルド時は '/portfolio/'
-  base: command === 'serve' ? '/' : '/portfolio/',
+  base: command === 'serve' ? '/' : './',
   build: {
     outDir: '../theme/build',
     emptyOutDir: true,

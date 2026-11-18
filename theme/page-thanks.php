@@ -16,15 +16,15 @@
   <div class="l-inner">
     <ol class="p-contact-steps" aria-label="お問い合わせの進行状況">
       <li class="p-contact-steps__item is-done">
-        <span class="p-contact-steps__num">STEP 01</span>
+        <span class="p-contact-steps__num">step 01</span>
         <span class="p-contact-steps__label">入力<span class="u-hidden-visually"> 済</span></span>
       </li>
       <li class="p-contact-steps__item is-done">
-        <span class="p-contact-steps__num">STEP 02</span>
+        <span class="p-contact-steps__num">step 02</span>
         <span class="p-contact-steps__label">確認<span class="u-hidden-visually"> 済</span></span>
       </li>
       <li class="p-contact-steps__item is-current" aria-current="step">
-        <span class="p-contact-steps__num">STEP 03</span>
+        <span class="p-contact-steps__num">step 03</span>
         <span class="p-contact-steps__label">完了</span>
       </li>
     </ol>
@@ -40,12 +40,12 @@
         </p>
         <p class="p-contact-thanks__completed-text">
           このたびはお問い合わせいただき、誠にありがとうございます。<br>
-          内容を確認のうえ、3営業日以内にご返信いたします。
+          内容を確認のうえ、2営業日以内にご返信いたします。
         </p>
       </div>
 
       <p class="p-contact-thanks__notice" role="note">
-        ご入力いただいたメールアドレスへ自動返信メールを送信しました。届かない場合は、迷惑メールフォルダをご確認のうえ、お手数ですが再度ご連絡ください。
+        ご入力いただいたメールアドレスへ自動返信メールを送信しました。届かない場合は、迷惑メールフォルダをご確認の上、お手数ですが再度ご連絡ください。
       </p>
     </div>
   </section>
@@ -61,40 +61,71 @@
              実装時に <img alt="..."> と実URLへ -->
         <ul class="p-contact-thanks__cards">
           <li class="p-contact-thanks__card">
-            <a class="p-contact-thanks__card-link" href="<?php echo esc_url( home_url( '/about/' ) ); ?>#about-this-site">
-              <img class="p-contact-thanks__card-thumb" src="<?php echo get_template_directory_uri() ?>/img/portfolio.webp"
-                   alt="ポートフォリオサイトのサムネイル画像" width="480" height="300" loading="lazy">
+            <a class="p-contact-thanks__card-link" href="<?php echo esc_url(home_url('/about/')); ?>#about-this-site">
+              <img src="<?php echo esc_url(get_template_directory_uri() . '/img/portfolio.webp'); ?>"
+                alt="ポートフォリオサイトのサムネイル画像" width="367" height="209" loading="lazy" decoding="async"
+                srcset="<?php echo esc_url(get_template_directory_uri() . '/img/portfolio.webp'); ?> 720w,
+                             <?php echo esc_url(get_template_directory_uri() . '/img/portfolio.webp'); ?> 1080w,
+                             <?php echo esc_url(get_template_directory_uri() . '/img/portfolio.webp'); ?> 1320w,
+                             <?php echo esc_url(get_template_directory_uri() . '/img/portfolio.webp'); ?> 1640w"
+                sizes="(min-width: 1330px) 367px, (min-width: 992px) calc((100vw - 229px) / 3), (min-width: 768px) calc(50vw - 86px), (min-width: 632px) calc(50vw - 62px), calc(100vw - 2rem)"
+                class="p-contact-thanks__card-thumb"
+              />
               <span class="p-contact-thanks__card-label">WordPress</span>
               <h3 class="p-contact-thanks__card-title">ポートフォリオサイト</h3>
               <span class="p-contact-thanks__card-more">詳細を見る</span>
             </a>
           </li>
 
-          <?php 
-           $green_img = get_the_post_thumbnail_url(46, 'full');
-           $green_title = get_the_title(46);
-           $green_url = get_the_permalink(46);
+          <?php
+          $wp_img_id = get_post_thumbnail_id(46);
+          $wp_title = get_the_title(46);
+          $wp_url = get_the_permalink(46);
           ?>
           <li class="p-contact-thanks__card">
-            <a class="p-contact-thanks__card-link" href="<?php echo esc_url($green_url); ?>">
-              <img class="p-contact-thanks__card-thumb" src="<?php echo esc_url($green_img); ?>"
-                   alt="<?php echo esc_html($green_title); ?>のサムネイル画像" width="480" height="300" loading="lazy">
+            <a class="p-contact-thanks__card-link" href="<?php echo esc_url($wp_url); ?>">
+              <?php
+              echo wp_get_attachment_image(
+                $wp_img_id,
+                'full',
+                false,
+                array(
+                  'sizes' => '(min-width: 1330px) 367px, calc(100vw - 2rem)',
+                  'alt' => $wp_title . 'のサムネイル画像',
+                  'loading' => 'lazy',
+                  'fetchpriority' => 'auto',
+                  'class' => 'p-contact-thanks__card-thumb',
+                )
+              );
+              ?>
               <span class="p-contact-thanks__card-label">WordPress</span>
-              <h3 class="p-contact-thanks__card-title"><?php echo esc_html($green_title); ?></h3>
+              <h3 class="p-contact-thanks__card-title"><?php echo esc_html($wp_title); ?></h3>
               <span class="p-contact-thanks__card-more">詳細を見る</span>
             </a>
           </li>
 
-          <?php 
-           $green_img = get_the_post_thumbnail_url(32, 'full');
-           $green_title = get_the_title(32);
-           $green_url = get_the_permalink(32);
+          <?php
+          $green_img_id = get_post_thumbnail_id(32);
+          $green_title = get_the_title(32);
+          $green_url = get_the_permalink(32);
           ?>
           <li class="p-contact-thanks__card">
             <a class="p-contact-thanks__card-link" href="<?php echo esc_url($green_url); ?>">
-              <img class="p-contact-thanks__card-thumb" src="<?php echo esc_url($green_img); ?>"
-                   alt="<?php echo esc_html($green_title); ?>のサムネイル画像" width="480" height="300" loading="lazy">
-              <span class="p-contact-thanks__card-label">LP</span>
+              <?php
+              echo wp_get_attachment_image(
+                $green_img_id,
+                'full',
+                false,
+                array(
+                  'sizes' => '(min-width: 1330px) 367px, calc(100vw - 2rem)',
+                  'alt' => $green_title . 'のサムネイル画像',
+                  'loading' => 'lazy',
+                  'fetchpriority' => 'auto',
+                  'class' => 'p-contact-thanks__card-thumb',
+                )
+              );
+              ?>
+              <span class="p-contact-thanks__card-label">Portfolio</span>
               <h3 class="p-contact-thanks__card-title"><?php echo esc_html($green_title); ?></h3>
               <span class="p-contact-thanks__card-more">詳細を見る</span>
             </a>
@@ -105,19 +136,19 @@
           <h3 class="p-contact-thanks__deeper-title">より深く知りたい方へ</h3>
           <ul class="p-contact-thanks__deeper-links">
             <li>
-              <a class="p-contact-thanks__link-card" href="<?php echo esc_url( home_url( '/about/' ) ); ?>">
-                <span class="p-contact-thanks__link-card-label">ABOUT</span>
+              <a class="p-contact-thanks__link-card" href="<?php echo esc_url(home_url('/about/')); ?>">
+                <span class="p-contact-thanks__link-card-label">about</span>
                 <h4 class="p-contact-thanks__link-card-title">私について</h4>
                 <p class="p-contact-thanks__link-card-desc">経歴・スキル・姿勢など、詳しい自己紹介</p>
-                <span class="p-contact-thanks__link-card-more">Aboutページへ</span>
+                <span class="p-contact-thanks__link-card-more">aboutページへ</span>
               </a>
             </li>
             <li>
-              <a class="p-contact-thanks__link-card" href="<?php echo esc_url( home_url( '/about/' ) ); ?>#ai">
-                <span class="p-contact-thanks__link-card-label">AI USAGE</span>
-                <h4 class="p-contact-thanks__link-card-title">AIへの取り組み</h4>
-                <p class="p-contact-thanks__link-card-desc">AIをコーディングや学習にどう活用しているか</p>
-                <span class="p-contact-thanks__link-card-more">該当セクションへ</span>
+              <a class="p-contact-thanks__link-card" href="<?php echo esc_url(home_url('/about/')); ?>#ai">
+                <span class="p-contact-thanks__link-card-label">ai usage</span>
+                <h4 class="p-contact-thanks__link-card-title">aiとの向き合い方</h4>
+                <p class="p-contact-thanks__link-card-desc">aiをコーディングでどう活用しているか</p>
+                <span class="p-contact-thanks__link-card-more">ai usageページへ</span>
               </a>
             </li>
           </ul>

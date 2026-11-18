@@ -11,7 +11,7 @@ function yuuki_portfolio_schema_single() {
 		'creator' => array( '@id' => yuuki_portfolio_schema_person_id() ),
 	);
 
-	$site_url = get_field( 'site_url', $post_id );
+	$site_url = get_field( 'single-url', $post_id );
 	if ( $site_url ) {
 		$work['url'] = $site_url;
 	}

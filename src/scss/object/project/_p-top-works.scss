@@ -22,12 +22,10 @@ $card-wrapper-height: calc(#{$vh} * 100);
 // SP時のカードのwrapperの高さ。767~390で 65〜75vh 相当に可変。
 // 実際の値は .p-top-works-section 内の --card-wrapper-height-sp で定義(@supports で切り替えるため)
 $card-wrapper-height-sp: var(--card-wrapper-height-sp);
-// $card-wrapper-height-sp: 70svh; // SP時のカードのwrapperの高さ,767~390で可変(50svh
 $works-contents-margin-top: var(--space-40);
 
 // --- グリッドレイアウト用 ---
 $p-top-works__title-height: 106px; // 検証ツールから実際の高さを目視で取得
-// $p-top-works__button-size: 192px; // 円形ボタンの直径。SP時の title margin-bottom 計算にも使用
 $p-top-works__button-size: 32px; // 円形ボタンの直径。SP時の title margin-bottom 計算にも使用
 $p-top-works__contents-row-gap: var(--space-24);
 
@@ -73,9 +71,6 @@ $p-top-works__contents-row-gap: var(--space-24);
   padding-top: $section-padding-top; // l-sectionとぶつかるけど、floccsの読み込み順により問題なく動作する
   padding-bottom: $section-padding-bottom; // l-sectionとぶつかるけど、floccsの読み込み順により問題なく動作する
 
-  // @include mq(tab) {
-  //   --card-height: clamp(24.44313rem, 3.34948rem + 43.9451vw, 31.44688rem);
-  // }
 
   @include mq(sp) {
     padding-top: $section-padding-top-sp;
@@ -266,12 +261,6 @@ $p-top-works__contents-row-gap: var(--space-24);
     }
   }
 
-  &:last-child {
-    .p-top-works__card-link{
-      scroll-margin-top: clamp(15.625rem, -2.232rem + 37.202vw, 31.25rem);
-    }
-  }
-
   @include mq(sp) {
     height: $card-wrapper-height-sp;
     top: calc(var(--sticky-top) + #{$p-top-works__contents-row-gap} + #{$p-top-works__title-height});
@@ -379,6 +368,7 @@ $p-top-works__contents-row-gap: var(--space-24);
   color: var(--color-text);
   text-decoration: none;
   grid-area: card-link;
+  scroll-margin-top:  clamp(15.625rem, -2.232rem + 37.202vw, 31.25rem); 
 
 
   &::before {

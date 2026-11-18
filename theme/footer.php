@@ -2,14 +2,13 @@
     <div class="l-inner p-footer">
       <div class="p-footer__top">
         <p class="p-footer__logo">
-          <a href="<?php echo home_url('/'); ?>" class="p-footer__logo-link" aria-label="yuuki portfolio — ホームへ">
-            <span>yuuk</span><span class="p-footer__logo-accent">i</span><span>&nbsp;portfolio</span>
+          <a href="<?php echo esc_url(home_url('/')); ?>" class="p-footer__logo-link" aria-label="yuuki portfolio — ホームへ">
+            <span>yuuki</span>&nbsp;<span class="p-footer__logo-accent">p</span><span>ortfolio</span>
           </a>
         </p>
         <ul class="p-footer__links" aria-label="連絡先・SNS">
           <li class="p-footer__links-item">
-            <?php $contact_page = get_page_by_path('contact'); ?>
-            <a href="<?php echo get_permalink($contact_page->ID); ?>" class="p-footer__links-link" aria-label="お問い合わせはこちら">
+            <a href="<?php echo esc_url(home_url("/contact/")); ?>" class="p-footer__links-link" aria-label="お問い合わせはこちら">
               <?php get_template_part('template-parts/icons/mail'); ?>
             </a>
           </li>

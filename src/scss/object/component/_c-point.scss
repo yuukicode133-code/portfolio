@@ -1,3 +1,4 @@
+@use "../../global/mixins" as *;
 // =====================================
 // c-point : 画像+説明のペア(ジグザグ)
 // about POINTS / single こだわりポイントで共用。ACF繰り返しフィールドから出力。
@@ -13,6 +14,16 @@
   gap: var(--space-40);
   align-items: center;
   counter-increment: point; // 各ペアで+1
+
+  @include mq(sp) {
+    grid-template-columns: 1fr;
+    gap: var(--space-40);
+
+    &:nth-child(even) .c-point__figure {
+      order: 0;
+    }
+  }
+
 }
 .c-point__num {
   position: absolute;
@@ -33,7 +44,13 @@
 .c-point__num--right {
   left: auto;
   right: 0;
+
+  @include mq(sp) {
+    right: auto;
+    left: 0;
+  }
 }
+
 
 .c-point__figure {
   video {
@@ -44,6 +61,8 @@
   display: block;
   width: 100%;
   object-fit: contain;
+  height: auto;
+  max-height: 31.25rem;
   background-color: var(--color-bg-sub); // 画像未挿入プレースホルダ
 }
 
@@ -53,20 +72,10 @@
 .c-point__desc {
   margin-top: var(--space-16);
   color: var(--color-text-muted);
+  width: 100%;
 }
 
 // 偶数だけ見た目を反転。HTML順(画像→テキスト)は固定=読み上げ順は常に一定。
 .c-point:nth-child(even) .c-point__figure {
   order: 1;
-}
-
-// 狭幅:縦積み・反転解除(常に画像→テキスト)。
-@media (max-width: 767px) {
-  .c-point {
-    grid-template-columns: 1fr;
-    gap: var(--space-24);
-  }
-  .c-point:nth-child(even) .c-point__figure {
-    order: 0;
-  }
 }

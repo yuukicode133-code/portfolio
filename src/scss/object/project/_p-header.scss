@@ -43,6 +43,7 @@
   // 要素タイプが違う場合は防御的に明示）。
   font-family: var(--font-en);
   letter-spacing: var(--ls-heading-sm);
+  transition: color 0.7s ease;
 
   // typography.scss の a:hover { color: var(--color-accent); } を打ち消す。
   // ロゴ全体は色変化させず、子要素の .p-header__logo-accent だけが accent 化する設計。
@@ -52,14 +53,18 @@
       opacity: 0.7;
     }
   }
+
+  span {
+    cursor: pointer;
+  }
 }
 
 .p-header__logo-accent {
+  transition: color 0.7s ease;
   // .p-header__logo-link:hover の時だけ accent 化(打ち消しを更に上書き)
   @media (any-hover: hover) {
     .p-header__logo-link:hover & {
       color: var(--color-accent);
-      transition: color 0.35s ease;
     }
   }
 }
@@ -114,14 +119,21 @@
     padding: var(--space-64) var(--space-16);
   }
 }
-
 .p-header__nav-item {
   display: grid;
   place-items: center;
-  transition: background-color 0.6s cubic-bezier(.4,.4,0,1), color 0.6s cubic-bezier(.4,.4,0,1);
-  border-radius: var(--radius-button);
-  padding: var(--space-8) var(--space-16);
 
+  @include mq(sp) {
+    width: 100%; 
+    text-align: center;
+  }
+}
+// ----- ナビリンク(サイズの出し分けのみ。color/transition/hover は a タグから継承)-----
+.p-header__nav-link {
+  font-weight: bold;
+  border-radius: var(--radius-button);
+  padding: var(--space-8) var(--space-12);
+  transition: background-color 0.6s cubic-bezier(.4,.4,0,1), color 0.6s cubic-bezier(.4,.4,0,1);
   position: relative;
   overflow: hidden;
   isolation: isolate;              // テキストを ::before の上に保つ(z-index不要)
@@ -138,28 +150,29 @@
       transform: translate(-50%, -50%) scale(0);
       transition: transform 0.6s cubic-bezier(.4,.4,0,1);
   }
-
   @media (any-hover: hover) {
     &:hover {
       cursor: pointer;
+      color: var(--color-white);
 
       &::before {
         transform: translate(-50%, -50%) scale(1);
       }
-
-      .p-header__nav-link {
-        color: var(--color-white);
-      }
     }
   }
-}
-// ----- ナビリンク(サイズの出し分けのみ。color/transition/hover は a タグから継承)-----
-.p-header__nav-link {
-  font-weight: bold;
-  
 
   @include mq(sp) {
     font-size: var(--fs-h4);
+    width: 100%;
+  }
+
+  &:focus-visible {
+    outline-offset: 2px;
+    color: var(--color-white);
+
+    &::before {
+      transform: translate(-50%, -50%) scale(1);
+    }
   }
 }
 
@@ -177,6 +190,11 @@
     height: 44px;
     position: relative;
     z-index: var(--z-header);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 }
 
@@ -210,6 +228,12 @@ $bar-gap: 7px;
   &:nth-child(3) {
     top: calc(50% + #{$bar-gap});
     transform: translateX(-50%);
+  }
+
+  @media (any-hover: hover) {
+    &:hover {
+      cursor: pointer;
+    }
   }
 }
 

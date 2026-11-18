@@ -45,7 +45,6 @@
       cursor: pointer;
     }
   }
-
 }
 
 // ---- 矢印の側(next=右 / prev・up=左)。円のぶん余白を確保 ----
@@ -135,4 +134,31 @@
   .c-arrow-link--next::before, .c-arrow-link--prev::before, .c-arrow-link--up::before {
     transition: none;
   }
+}
+
+
+// ------------------------------------------------------------
+// focus-visible のスタイル
+// ------------------------------------------------------------
+.c-arrow-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-button);
+  color: var(--color-accent);
+}
+.c-arrow-link:focus-visible::after {
+  border-color: var(--color-accent);
+}
+.c-arrow-link:focus-visible::before {
+  border-top-color: var(--color-accent);
+  border-right-color: var(--color-accent);
+}
+.c-arrow-link--next:focus-visible::before {
+  transform: translateX(0.18em) translate(50%, -50%) rotate(45deg);
+}
+.c-arrow-link--prev:focus-visible::before {
+  transform: translateX(-0.18em) translate(-50%, -50%) rotate(-135deg);
+}
+.c-arrow-link--up:focus-visible::before {
+  transform: translateY(0.18em) translate(-50%, -50%) rotate(135deg);
 }

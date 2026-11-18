@@ -40,7 +40,7 @@
         <div class="p-contact-form-section-wrapper">
           <h2 class="p-contact-form-section__title">必要事項のご入力</h2>
           <p class="p-contact-form-section__note">
-            「必須」の項目をすべてご入力のうえ、確認画面へお進みください。
+            「必須」の項目をすべてご入力の上、確認画面へお進みください。
           </p>
   
           <!-- 静的段階は非機能。CF7 + Multi-Step Forms 移行時に

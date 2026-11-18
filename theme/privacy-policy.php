@@ -65,7 +65,7 @@
           </p>
         </div>
         <div class="p-privacy__date-wrapper">
-          <p class="p-privacy__date">制定日：<time datetime="<?php echo get_the_date('Y-n-d'); ?>"><?php echo get_the_date('Y年n月d日'); ?></time></p>
+          <p class="p-privacy__date">制定日：<time datetime="<?php echo get_the_date('Y-m-d'); ?>"><?php echo get_the_date('Y年m月d日'); ?></time></p>
         </div>
       </div>
     </div>

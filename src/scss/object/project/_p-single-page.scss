@@ -84,20 +84,28 @@
 }
 
 .p-single__mockup-item {
-  height: 53.125rem;
-
   img {
     display: block;
     width: 100%;
-    height: 100%;
-    aspect-ratio: 8 / 6;
+    height: auto;
+    max-height: 87svh;
     object-fit: contain;
     background-color: var(--color-bg-sub); // 同上。single 全体で画像の質感を c-point に揃える
+
+    @include mq(sp) {
+      max-height: 50svh;
+    }
   }
   video {
     width: 100%;
-    height: 100%;
-    aspect-ratio: 8 / 6;
+    height: auto;
+    max-height: 87svh;
+    background-color: var(--color-bg-sub); // 同上。single 全体で画像の質感を c-point に揃える
+
+
+    @include mq(sp) {
+      max-height: 50svh;
+    }
   }
 }
 
@@ -119,6 +127,10 @@
   grid-template-columns: 10rem 1fr;
   gap: var(--space-24);
   align-items: center;
+
+  @include mq(sp) {
+    grid-template-columns: 1fr;
+  }
 }
 .p-single__meta-row + .p-single__meta-row {
   border-top: var(--border-width) solid var(--color-border);
@@ -169,7 +181,7 @@
 
   @include mq(sp) {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: auto 1fr;
     place-items: center;
     row-gap: var(--space-24);
     column-gap: 0;

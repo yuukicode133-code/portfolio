@@ -1,10 +1,7 @@
 // fade-in.js
 (function () {
     "use strict";
-  
-    // JSが動いている証として html に js クラスを付与(これで初期非表示が有効になる)
-    document.documentElement.classList.add("js");
-  
+
     const targets = document.querySelectorAll(".js-fade");
     if (targets.length === 0) return;
   

@@ -11,7 +11,8 @@ define('VITE_SERVER', 'http://localhost:5173');
 
 // 開発中かどうかを判定する（Viteサーバーが出す hot ファイルの有無で見る）
 function portfolio_is_vite_dev() {
-  return file_exists(get_theme_file_path('build/.vite/hot'));
+  return wp_get_environment_type() === 'local'
+    && file_exists(get_theme_file_path('build/.vite/hot'));
 }
 
 function portfolio_enqueue_assets() {
@@ -68,17 +69,12 @@ add_action('wp_enqueue_scripts', 'portfolio_enqueue_assets');
  * （Viteのソースは ES Module なので module 指定が必須）
  */
 function portfolio_module_type($tag, $handle) {
-  if (!portfolio_is_vite_dev()) {
-    return $tag;
-  }
   if (in_array($handle, ['vite-client', 'portfolio-main'], true)) {
     $tag = str_replace('<script ', '<script type="module" ', $tag);
   }
   return $tag;
 }
 add_filter('script_loader_tag', 'portfolio_module_type', 10, 2);
-
-
 
 //------------------------------------------------------------------------
 
@@ -343,8 +339,50 @@ function render_ogp_preview($post)
     <?php
 }
 
-//------------------------------------------------------------------------
 /**
  * 構造化データの出力
  */
 require_once get_theme_file_path( '/structured-data/schema-manager.php' );
+
+/**
+ * canonical URLを自動生成して出力
+ */
+// コアのcanonical出力を止める（二重出力防止）
+remove_action('wp_head', 'rel_canonical');
+
+function mytheme_canonical_url()
+{
+    if (is_404() || is_search()) {
+        return;
+    }
+
+    $url = '';
+    $paginate = true; // アーカイブ系のみページ番号を付与
+
+    if (is_front_page()) {
+        $url = home_url('/');
+    } elseif (is_home()) {
+        $url = get_permalink(get_option('page_for_posts'));
+    } elseif (is_singular()) {
+        $url = wp_get_canonical_url(); // 分割ページ・コメントページも処理
+        $paginate = false;
+    } elseif (is_category() || is_tag() || is_tax()) {
+        $url = get_term_link(get_queried_object());
+    } elseif (is_post_type_archive()) {
+        $url = get_post_type_archive_link(get_queried_object()->name);
+    }
+
+    if (!$url || is_wp_error($url)) {
+        return;
+    }
+
+    $paged = (int) get_query_var('paged');
+    if ($paginate && $paged > 1) {
+        global $wp_rewrite;
+        $url = trailingslashit($url)
+            . user_trailingslashit($wp_rewrite->pagination_base . '/' . $paged, 'paged');
+    }
+
+    echo '<link rel="canonical" href="' . esc_url($url) . '">' . "\n";
+}
+add_action('wp_head', 'mytheme_canonical_url');
