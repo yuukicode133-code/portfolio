@@ -249,14 +249,6 @@
   transition: border-top-color 0.25s ease;
 }
 
-// accent 面上での c-tag の見え方をなめらかに切り替えるための下地
-.p-works__tags .c-tag {
-  transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease;
-}
-
 /* ホバー/フォーカス:accent 面で毛髪罫とタグを白系へ読み替える
    ※ c-tag 本体は書き換えず、works 内のこの状況だけ上書き。
      下記は c-tag が border-color / color / background-color を

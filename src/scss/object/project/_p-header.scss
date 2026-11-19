@@ -1,15 +1,5 @@
 @use "../../global/mixins" as *;
 
-// ============================================================
-// .p-header: ヘッダー内のコンテンツ配置
-// ============================================================
-//
-// typography.scss でベースが定義されているプロパティは省略している:
-//   h1, h2, ...     : font-family / font-weight / line-height / letter-spacing
-//   body            : font-family / color / etc.
-//   a               : color: inherit / transition: color 0.2s ease / hover: accent
-// ここでは「役割固有のサイズ」「レイアウト」「ベース上書き」のみ記述する。
-// ============================================================
 
 .p-header {
   display: flex;
@@ -18,35 +8,15 @@
   height: 100%; // 親 .l-header の高さに合わせる
 }
 
-// ----- ロゴ -----
-// .p-header__logo {
-//   font-size: var(--fs-h4);
-// }
-
-.p-header__logo-heading {
-  // トップの <h1>。文書構造のためだけの薄い器。
-  // 見た目は下の p-header__logo-link(<a>)が持つ
-}
 
 .p-header__logo-link {
   display: inline-block;
   font-size: var(--fs-top-h1);
   text-transform: capitalize;
-
-  // --- 英字タイポグラフィの明示(重要) ---
-  // この <a> は親要素タイプが環境で変わる：
-  //   トップ   … <h1 class="p-header__logo-heading"> の中
-  //   下層ページ … <div class="p-header__logo"> の直下（<h1> なし）
-  // <h1> 経由の継承に頼ると、<h1> がいない下層ページで
-  // ロゴが和文フォント(body の --font-jp)になってしまう。
-  // よって継承に頼らず、<a> 自身に明示する（記述原則4：
-  // 要素タイプが違う場合は防御的に明示）。
   font-family: var(--font-en);
   letter-spacing: var(--ls-heading-sm);
   transition: color 0.7s ease;
 
-  // typography.scss の a:hover { color: var(--color-accent); } を打ち消す。
-  // ロゴ全体は色変化させず、子要素の .p-header__logo-accent だけが accent 化する設計。
   @media (any-hover: hover) {
     &:hover {
       color: var(--color-text);
@@ -77,11 +47,11 @@
   // ----- SP時(767px以下)----- 初期非表示、フルスクリーン展開
   @include mq(sp) {
     position: fixed;
-    top: 72px;
+    top: var(--header-height);
     left: 0;
     width: 100%;
-    height: calc(100vh - 72px);
-    height: calc(100svh - 72px);
+    height: calc(100vh - var(--header-height));
+    height: calc(100svh - var(--header-height));
     background-color: var(--color-bg-main);
     z-index: var(--z-header-nav);
 

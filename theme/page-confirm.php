@@ -12,7 +12,6 @@
     </div>
   </div>
 
-  <!-- 進行表示: STEP01=完了 / STEP02=現在地 / STEP03=未到達 -->
   <div class="l-inner">
     <ol class="p-contact-steps" aria-label="お問い合わせの進行状況">
       <li class="p-contact-steps__item is-done">
@@ -35,10 +34,7 @@
       <div class="p-contact-confirm-wrapper">
         <h2 class="p-contact-confirm__title">ご入力いただいた内容</h2>
         <p class="p-contact-confirm__note">内容をご確認のうえ、ページ下部の「送信する」ボタンからお進みください。</p>
-
-        <!-- 確認フローも <form>。送信=submit、修正=入力ページへ戻る遷移。
-             静的の値はサンプル。CF7 + Multi-Step Forms 移行時、
-             各 dd の値はプラグインが前ステップの入力値を出力する仕組みに差し替え -->
+  
         <?php echo do_shortcode('[contact-form-7 id="06833be" html_class="p-contact-confirm__form" title="確認用"]'); ?>
       </div>
     </div>

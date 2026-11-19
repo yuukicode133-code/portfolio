@@ -1,5 +1,8 @@
 node_modules/
 dist/
-
-# macOS が作るゴミ
+.claude.md
+.claudeignore
 .DS_Store
+package-lock.json
+.vscode/
+.vscode/settings.json

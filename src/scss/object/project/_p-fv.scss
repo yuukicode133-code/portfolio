@@ -53,6 +53,11 @@
   top: calc(50%);
   left: 50%;
   translate: -50% -50%; // X:中央寄せ / Y:円の高さの72%ぶん下へ沈める
+  position: absolute;
+  border-radius: 50%; // 正円。見切れさせて弧として見せる
+  z-index: var(--z-arc); // = 1。コンテンツ(--z-content:2)の背面
+  pointer-events: none;
+  border: var(--border-width-md) solid var(--color-border-strong);
 }
 
 // --- コンテンツ領域 ---
@@ -60,7 +65,7 @@
 .p-fv__inner {
   isolation: isolate;
   z-index: var(--z-content); // 装飾より前面
-  padding-block-start: 72px; // ヘッダー高ぶん
+  padding-block-start: var(--header-height); // ヘッダー高ぶん
   padding-block-end: var(--space-96);
 }
 

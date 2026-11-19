@@ -1,9 +1,4 @@
 <?php
-/**
- * Template part: pagination.php
- * ページネーション表示用テンプレートパーツ
- */
-
 // 現在のページ番号を取得
 $paged = (get_query_var('paged')) ? get_query_var('paged') : 1;
 
@@ -82,7 +77,7 @@ if ($max_page <= 1) {
             if ($i == $paged) {
                 echo '<span class="' . esc_attr($settings['item_class'] . ' ' . $settings['current_class']) . '" aria-current="page">' . $i . '</span>';
             } else {
-                echo '<a href="' . get_pagenum_link($i) . '" class="' . esc_attr($settings['item_class']) . '" aria-label="ページ ' . $i . ' へのリンク" aria-current="page">' . $i . '</a>';
+                echo '<a href="' . get_pagenum_link($i) . '" class="' . esc_attr($settings['item_class']) . '" aria-label="ページ ' . $i . ' へのリンク" >' . $i . '</a>';
             }
         }
 

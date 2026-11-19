@@ -2,9 +2,7 @@
 <main class="l-main">
     <?php get_template_part('template-parts/breadcrumb'); ?>
 
-    <!-- ページヘッダー(下層共通)。装飾数字は廃止、装飾は円弧モチーフに一本化 -->
     <div class="p-page-header">
-      <!-- <span class="c-arc p-page-header__arc" aria-hidden="true"></span> -->
       <div class="l-inner">
         <h1 class="c-section-title">
           <span class="c-section-title__en p-page-header__title">contact</span>
@@ -16,7 +14,6 @@
       </div>
     </div>
   
-    <!-- 進行表示(機能的・数字は現在地を指すので残す)。入力ページ = STEP 01 が現在地 -->
     <div class="l-inner">
       <ol class="p-contact-steps" aria-label="お問い合わせの進行状況">
         <li class="p-contact-steps__item is-current" aria-current="step">
@@ -42,9 +39,6 @@
           <p class="p-contact-form-section__note">
             「必須」の項目をすべてご入力の上、確認画面へお進みください。
           </p>
-  
-          <!-- 静的段階は非機能。CF7 + Multi-Step Forms 移行時に
-               ステップ遷移はプラグインが処理(action/ショートコードへ差し替え) -->
           <?php echo do_shortcode('[contact-form-7 id="274fd98" title="入力用" html_class="p-contact-form"]'); ?>
         </div>
       </div>

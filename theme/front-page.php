@@ -1,10 +1,8 @@
 <?php get_header(); ?>
 
 <main>
-  <!-- FV -->
   <section class="p-fv">
-    <!-- 装飾レイヤー: 円弧。c-arc は見た目のみ、配置は p-fv 側で指定 -->
-    <div class="c-arc p-fv__arc" aria-hidden="true">
+    <div class="p-fv__arc" aria-hidden="true">
       <div class="p-fv-arc__contents">
         <span class="p-fv__scroll" aria-hidden="true">
           <span class="p-fv__scroll-text">scroll</span>
@@ -14,46 +12,25 @@
     </div>
 
     <div class="l-inner p-fv__inner">
-      <!-- 見出し: トップの主題はサイト名(ロゴ=h1)が担うため、ここは h2。
-           視覚的には最も大きく最初に置き、人にとっての主役にする。
-           FV はセクション番号体系の外に置くため、タグ・巨大ナンバーは持たない -->
+      <!-- 見出し: トップページの主題はサイト名(ロゴ=h1)が担うため、ここは h2。 -->
       <h2 class="p-fv__title">デザインの意図をくみ取り、<br />丁寧にかたちにします。</h2>
-
-      <!-- サブテキスト -->
       <p class="p-fv__lead">Webコーダーとして正社員を志望しています。<br />HTML/CSS・jQuery・WordPress・GSAPを使ったサイト制作が得意です。</p>
-
-      <!-- scroll 誘導: 「scroll」+ 縦線(ハイライトが流れる)。CSSのみ -->
-      <!-- <span class="p-fv__scroll" aria-hidden="true">
-        <span class="p-fv__scroll-text">scroll</span>
-        <span class="p-fv__scroll-line"></span>
-      </span> -->
     </div>
   </section>
 
-  <!-- Works -->
   <section class="p-top-works-section l-section">
-    <!-- 装飾レイヤー: セクション全幅基準で配置。.l-section の overflow:clip で
-         セクション端を見切れる。c-numeral / c-arc は見た目のみ、配置は p 層 -->
     <div class="p-top-works-section__arc-wrapper">
       <span class="c-numeral c-numeral--md p-top-works-section__numeral" aria-hidden="true">01</span>
     </div>
 
     <div class="l-inner">
-      <!--
-        [変更]
-        旧構造: .p-top-works__contents > [.p-top-works__left(タイトル+ボタン) , .p-top-works__right(カード)]
-        新構造: .p-top-works__contents > [.p-top-works__title , .p-top-works__right , .p-top-works__button] の3兄弟
-        理由: タイトルとボタンを「左カラム」という運命共同体から解放するため。
-              SP時に縦並び(タイトル→カード→ボタン)、PC時にGridで2カラム再構築できる。
-              タイトルだけ sticky、ボタンはsticky不要(left廃止)。
-      -->
       <div class="p-top-works__contents">
         <h2 class="c-section-title p-top-works__title">
           <span class="c-section-title__en">works</span>
           <span class="c-section-title__ja">制作実績</span>
         </h2>
         <div class="p-top-works__right">
-          <!-- wordpress -->
+          <!-- portfolio 固定での表示 -->
           <article class="p-top-works__card">
             <div class="p-top-works__card-wrapper">
               <div class="p-top-works__card-image">
@@ -76,7 +53,7 @@
             </div>
           </article>
 
-          <!-- wp -->
+          <!-- wordpress 固定での表示-->
           <?php 
            $wp_img_id = get_post_thumbnail_id(46);
            $wp_title = get_the_title(46);
@@ -112,7 +89,7 @@
             </div>
           </article>
 
-          <!-- green -->
+          <!-- green 固定での表示-->
           <?php 
            $green_img_id = get_post_thumbnail_id(32);
            $green_title = get_the_title(32);
@@ -155,22 +132,8 @@
     </div>
   </section>
 
-  <!-- Service -->
-  <!--
-    Phase 4-3:
-      ・旧アコーディオン構造(<dl>/<dt>/<dd> + <button>)を全廃
-      ・4ブロックは <ol> + CSS counter で「番号は見た目、HTMLには書かない」
-      ・スキル一覧は <ul> + c-skill チップ。Top では名前のみ列挙
-        (詳細掘り下げは About スキル節に持たせる、確認5 α案の二段構成)
-      ・セクション直に l-inner を付ける旧パターンをやめ、Works と同じく
-        全幅セクション + 内側 .l-inner の入れ子構造に整える
-  -->
   <section id="service" class="p-service-section l-section">
-    <!-- 装飾: 巨大ナンバー(左上 MD・番号 02) -->
     <span class="c-numeral c-numeral--md c-numeral--top-left p-service-section__numeral" aria-hidden="true">02</span>
-
-    <!-- 装飾: 円弧(右から・中) -->
-    <!-- <div class="c-arc p-service-section__arc" aria-hidden="true"></div> -->
 
     <div class="l-inner">
       <h2 class="c-section-title p-service-section__title">
@@ -179,7 +142,6 @@
       </h2>
 
       <div class="p-service-section__contents">
-        <!-- 4ブロック(価値提案):「何を提供できるか」 -->
         <ol class="p-service-section__list">
           <li class="p-service-section__item">
             <div class="p-service-section__item-body">
@@ -227,10 +189,8 @@
     </div>
   </section>
 
-  <!-- About -->
   <section class="p-about-section l-section">
     <span class="c-numeral c-numeral--md c-numeral--top-right p-about-section__numeral" aria-hidden="true">03</span>
-    <!-- <div class="c-arc p-about-section__arc" aria-hidden="true"></div> -->
 
     <div class="l-inner">
       <h2 class="c-section-title p-about-section__title">

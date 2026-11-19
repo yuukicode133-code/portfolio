@@ -7,8 +7,9 @@
           </a>
         </p>
         <ul class="p-footer__links" aria-label="連絡先・SNS">
+          <!-- 各アイコンは template-partsで読み込み、HTMLが汚れることを避けている -->
           <li class="p-footer__links-item">
-            <a href="<?php echo esc_url(home_url("/contact/")); ?>" class="p-footer__links-link" aria-label="お問い合わせはこちら">
+            <a href="<?php echo esc_url(home_url("/contact/")); ?>" class="p-footer__links-link" aria-label="お問い合わせページへ">
               <?php get_template_part('template-parts/icons/mail'); ?>
             </a>
           </li>

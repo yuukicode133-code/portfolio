@@ -12,7 +12,6 @@
     </div>
   </div>
 
-  <!-- 進行表示: 全ステップ完了。STEP03=現在地(完了) -->
   <div class="l-inner">
     <ol class="p-contact-steps" aria-label="お問い合わせの進行状況">
       <li class="p-contact-steps__item is-done">
@@ -30,7 +29,6 @@
     </ol>
   </div>
 
-  <!-- 1. 送信完了 + 返信予告 -->
   <section class="l-section">
     <div class="l-inner">
       <div class="p-contact-thanks__completed">
@@ -50,15 +48,11 @@
     </div>
   </section>
 
-  <!-- 2. 次のアクション(番号なし=進行ではなく付録) -->
   <section class="l-section">
     <div class="l-inner">
       <div class="p-contact-thanks__next">
         <h2 class="p-contact-thanks__next-title">お問い合わせをいただいた皆さまへ</h2>
         <p class="p-contact-thanks__next-lead">お返事までの間に、よろしければご覧ください。</p>
-
-        <!-- 主要アクション: 代表実績への導線。静的はサムネ枠+サンプル。
-             実装時に <img alt="..."> と実URLへ -->
         <ul class="p-contact-thanks__cards">
           <li class="p-contact-thanks__card">
             <a class="p-contact-thanks__card-link" href="<?php echo esc_url(home_url('/about/')); ?>#about-this-site">
@@ -153,10 +147,8 @@
             </li>
           </ul>
         </div>
-
       </div>
     </div>
   </section>
-
 </main>
 <?php get_footer(); ?>

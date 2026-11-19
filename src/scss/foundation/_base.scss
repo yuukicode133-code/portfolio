@@ -3,10 +3,6 @@
 // HTMLタグレベルの最低限の規定
 // body / 見出し / リンク等の規定は _typography.scss に分離した
 // ============================================================
-
-// カスタムカーソルは廃止したので、cursor: none は削除
-// 旧: * { cursor: none !important; }
-
 img {
   object-fit: cover;
 }

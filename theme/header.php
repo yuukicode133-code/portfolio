@@ -44,6 +44,7 @@
   <header class="l-header">
     <div class="l-inner p-header">
       <?php if (is_front_page()): ?>
+        <!-- トップページではh1,下層ではpage-headerの見出しをh1にする -->
         <h1 class="p-header__logo-heading">
           <a href="<?php echo esc_url(home_url('/')); ?>" class="p-header__logo-link" aria-label="yuuki portfolio ホームへ">
             <span>yuuki</span>&nbsp;<span class="p-header__logo-accent">p</span><span>ortfolio</span>
