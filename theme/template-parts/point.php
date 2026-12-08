@@ -31,10 +31,13 @@ foreach ($words as $i => $w) :
           'class'         => 'c-point__img',
         ]); ?>
       <?php elseif ($mov) : ?>
-        <video class="c-point__img" src="<?php echo esc_url($mov); ?>"
-               width="605" height="500"
-               autoplay muted loop playsinline
-               aria-label="<?php echo esc_attr($label); ?>"></video>
+        <?php get_template_part('template-parts/video', null, [
+          'src'    => $mov,
+          'width'  => 605,
+          'height' => 500,
+          'label'  => $label,
+          'class'  => 'c-point__img',
+        ]); ?>
       <?php endif; ?>
     </div>
     <div class="c-point__body">

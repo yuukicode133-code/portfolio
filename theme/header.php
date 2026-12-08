@@ -11,6 +11,7 @@
     document.documentElement.classList.add("js");
   </script>
   <script>
+    //　がたつきの対策
     // アプリ内ブラウザ(WKWebView)ではバーの伸縮で svh/vh が変わるため、
     // 読み込み時のビューポート高さを --vh-locked に固定する。更新は幅が変わった時(回転など)のみ。 scroll-card.js で使用
     (function lockViewportHeight() {
@@ -46,19 +47,31 @@
       <?php if (is_front_page()): ?>
         <!-- トップページではh1,下層ではpage-headerの見出しをh1にする -->
         <h1 class="p-header__logo-heading">
-          <a href="<?php echo esc_url(home_url('/')); ?>" class="p-header__logo-link" aria-label="yuuki portfolio ホームへ">
+          <a href="<?php echo esc_url(home_url('/')); ?>" class="p-header__logo-link" aria-label="yuuki portfolio">
             <span>yuuki</span>&nbsp;<span class="p-header__logo-accent">p</span><span>ortfolio</span>
           </a>
         </h1>
       <?php else: ?>
-        <a href="<?php echo esc_url(home_url('/')); ?>" class="p-header__logo-link" aria-label="yuuki portfolio — ホームへ">
+        <a href="<?php echo esc_url(home_url('/')); ?>" class="p-header__logo-link" aria-label="yuuki portfolio">
           <span>yuuki</span>&nbsp;<span class="p-header__logo-accent">p</span><span>ortfolio</span>
         </a>
       <?php endif; ?>
+
+      <button
+        type="button"
+        class="p-header__hamburger"
+        aria-label="メニューを開く"
+        aria-expanded="false"
+        aria-controls="global-nav">
+        <span class="p-header__hamburger-bar" aria-hidden="true"></span>
+        <span class="p-header__hamburger-bar" aria-hidden="true"></span>
+        <span class="p-header__hamburger-bar" aria-hidden="true"></span>
+      </button>
+
       <nav
         id="global-nav"
         class="p-header__nav"
-        aria-label="グローバルナビゲーション">
+        aria-label="グローバル">
         <ul class="p-header__nav-list">
           <li class="p-header__nav-item">
             <a href="<?php echo esc_url(home_url('/works/')); ?>" class="p-header__nav-link">制作実績</a>
@@ -74,16 +87,5 @@
           </li>
         </ul>
       </nav>
-
-      <button
-        type="button"
-        class="p-header__hamburger"
-        aria-label="メニューを開く"
-        aria-expanded="false"
-        aria-controls="global-nav">
-        <span class="p-header__hamburger-bar"></span>
-        <span class="p-header__hamburger-bar"></span>
-        <span class="p-header__hamburger-bar"></span>
-      </button>
     </div>
   </header>

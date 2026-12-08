@@ -15,3 +15,7 @@ button {
   color: inherit;
   font: inherit;
 }
+html {
+  scrollbar-gutter: auto; // スクロールバーが消えたときの横ずれ防止
+}
+

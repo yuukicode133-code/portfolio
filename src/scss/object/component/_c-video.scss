@@ -1,0 +1,73 @@
+// =====================================
+// c-video : 自動再生ループ動画 + 一時停止/再生ボタン
+// WCAG 2.2.2(レベルA)対応。5秒以上続く自動の動きに停止手段を付ける。
+// 動画自体のサイズ・質感は器側(c-point__img / p-single__mockup など)が持つ。
+// ここでは停止ボタンの配置と見た目だけを持つ。
+//
+// マークアップ: template-parts/video.php
+// 状態: .is-playing(JS が付与)… 再生中は一時停止アイコン、それ以外は再生アイコン
+// =====================================
+
+.c-video {
+  position: relative; // 停止ボタン(絶対配置)の基準
+  display: block;
+}
+
+.c-video__toggle {
+  position: absolute;
+  right: var(--space-12);
+  bottom: var(--space-12);
+  display: grid;
+  place-items: center;
+  width: 44px; // タップ領域 44px を確保
+  height: 44px;
+  border: var(--border-width-md) solid var(--color-white);
+  border-radius: 50%;
+  background-color: var(--color-text-muted);
+  color: var(--color-white);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &[hidden] {
+    display: none;
+  }
+
+  @media (any-hover: hover) {
+    &:hover {
+      background-color: var(--color-accent);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    background-color: var(--color-accent);
+  }
+}
+
+// アイコン: 既定=再生(三角)
+.c-video__icon {
+  display: block;
+  width: 0;
+  height: 0;
+  margin-left: 3px; // 三角の視覚的な重心を中央へ
+  border-style: solid;
+  border-width: 7px 0 7px 12px;
+  border-color: transparent transparent transparent currentColor;
+}
+
+// 再生中=一時停止(二本線)
+.c-video.is-playing .c-video__icon {
+  width: 12px;
+  height: 14px;
+  margin-left: 0;
+  border: 0;
+  border-left: 4px solid currentColor;
+  border-right: 4px solid currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-video__toggle {
+    transition: none;
+  }
+}

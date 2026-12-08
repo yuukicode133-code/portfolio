@@ -57,10 +57,12 @@
             'fetchpriority' => 'high',
           ]);
         elseif ($mov_pctop) : ?>
-          <video src="<?php echo esc_url($mov_pctop); ?>"
-            width="1600" height="1000"
-            autoplay muted loop playsinline
-            aria-label="<?php echo esc_attr(get_the_title()); ?>のPC表示のトップページ"></video>
+          <?php get_template_part('template-parts/video', null, [
+            'src'    => $mov_pctop,
+            'width'  => 1600,
+            'height' => 1000,
+            'label'  => get_the_title() . 'のPC表示のトップページ',
+          ]); ?>
         <?php endif; ?>
       </div>
 
@@ -78,10 +80,12 @@
               'fetchpriority' => 'auto',
             ]);
           elseif ($mov_pcpage) : ?>
-            <video src="<?php echo esc_url($mov_pcpage); ?>"
-              width="800" height="600"
-              autoplay muted loop playsinline
-              aria-label="<?php echo esc_attr(get_the_title()); ?>のPC表示の下層ページ"></video>
+            <?php get_template_part('template-parts/video', null, [
+              'src'    => $mov_pcpage,
+              'width'  => 800,
+              'height' => 600,
+              'label'  => get_the_title() . 'のPC表示の下層ページ',
+            ]); ?>
           <?php endif; ?>
         </div>
         <div class="p-single__mockup-item u-fade-up js-fade">
@@ -97,10 +101,12 @@
               'fetchpriority' => 'auto',
             ]);
           elseif ($mov_sp) : ?>
-            <video src="<?php echo esc_url($mov_sp); ?>"
-              width="600" height="900"
-              autoplay muted loop playsinline
-              aria-label="<?php echo esc_attr(get_the_title()); ?>のスマートフォン表示"></video>
+            <?php get_template_part('template-parts/video', null, [
+              'src'    => $mov_sp,
+              'width'  => 600,
+              'height' => 900,
+              'label'  => get_the_title() . 'のスマートフォン表示',
+            ]); ?>
           <?php endif; ?>
         </div>
       </div>

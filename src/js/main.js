@@ -26,4 +26,5 @@ import './modules/scroll-card.js';
 import './modules/hamburger-menu.js';
 import './modules/viewport-switch.js';
 import './modules/fade-in.js';
+import './modules/video-control.js';
 

@@ -29,26 +29,23 @@
     </ol>
   </div>
 
-  <section class="l-section">
+  <section class="l-section--sm">
     <div class="l-inner">
       <div class="p-contact-thanks__completed">
-        <p class="p-contact-thanks__completed-head">
-          <span class="p-contact-thanks__completed-icon" aria-hidden="true"></span>
+        <h2 class="p-contact-thanks__completed-head">
           お問い合わせを送信しました
+        </h2>
+        <p class="p-contact-thanks__completed-text">
+          このたびはお問い合わせいただき、誠にありがとうございます。<br>ご入力いただいたメールアドレスへ自動返信メールを送信しました。
         </p>
         <p class="p-contact-thanks__completed-text">
-          このたびはお問い合わせいただき、誠にありがとうございます。<br>
-          内容を確認のうえ、2営業日以内にご返信いたします。
-        </p>
-      </div>
-
-      <p class="p-contact-thanks__notice" role="note">
-        ご入力いただいたメールアドレスへ自動返信メールを送信しました。届かない場合は、迷惑メールフォルダをご確認の上、お手数ですが再度ご連絡ください。
+       内容を確認のうえ、2営業日以内にご返信いたします。<br>届かない場合は、迷惑メールフォルダをご確認の上、お手数ですが再度ご連絡ください。
       </p>
+      </div>
     </div>
   </section>
 
-  <section class="l-section">
+  <section class="l-section--sm">
     <div class="l-inner">
       <div class="p-contact-thanks__next">
         <h2 class="p-contact-thanks__next-title">お問い合わせをいただいた皆さまへ</h2>
@@ -142,7 +139,7 @@
                 <span class="p-contact-thanks__link-card-label">ai usage</span>
                 <h4 class="p-contact-thanks__link-card-title">aiとの向き合い方</h4>
                 <p class="p-contact-thanks__link-card-desc">aiをコーディングでどう活用しているか</p>
-                <span class="p-contact-thanks__link-card-more">ai usageページへ</span>
+                <span class="p-contact-thanks__link-card-more">該当セクションへ</span>
               </a>
             </li>
           </ul>

@@ -15,23 +15,13 @@
         transform: translateY(0);
       }
     }
-  
-    // 上下移動なしの単純フェード
-    .u-fade {
-      opacity: 0;
-      transition: opacity 0.8s ease;
-  
-      &.is-in-view {
-        opacity: 1;
-      }
-    }
+
   }
   
   // 動きが苦手なユーザーには即表示(アクセシビリティ最低担保)
   @media (prefers-reduced-motion: reduce) {
     .js {
-      .u-fade-up,
-      .u-fade {
+      .u-fade-up {
         opacity: 1;
         transform: none;
         transition: none;

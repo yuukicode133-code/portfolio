@@ -14,7 +14,7 @@
     <div class="l-inner p-fv__inner">
       <!-- 見出し: トップページの主題はサイト名(ロゴ=h1)が担うため、ここは h2。 -->
       <h2 class="p-fv__title">デザインの意図をくみ取り、<br />丁寧にかたちにします。</h2>
-      <p class="p-fv__lead">Webコーダーとして正社員を志望しています。<br />HTML/CSS・jQuery・WordPress・GSAPを使ったサイト制作が得意です。</p>
+      <p class="p-fv__lead">Webコーダーとして正社員を志望しています。<br />HTML/CSS・jQuery・WordPressを使ったサイト制作が得意です。</p>
     </div>
   </section>
 

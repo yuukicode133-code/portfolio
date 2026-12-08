@@ -3,47 +3,26 @@
 // /contact/ 完了ページ。送信完了の確認 + 「次のアクション」のハブ。
 
 // --- 送信完了ボックス ---
-.p-contact-thanks__completed {
-  text-align: center;
-  padding-bottom: var(--space-40);
-  border-radius: var(--radius-md);
-}
 .p-contact-thanks__completed-head {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-24);
   font-size: var(--fs-h3);
-  font-weight: var(--fw-bold);
-}
-.p-contact-thanks__completed-icon {
-  display: inline-block;
-  width: 0.5em;
-  height: 1em;
-  // 線幅はチェックのサイズに合わせて調整。ステップの✓より主役なので気持ち太め
-  border-right: 2.5px solid var(--color-accent);
-  border-bottom: 2.5px solid var(--color-accent);
-  transform: rotate(45deg);
-  // rotateで中心がずれるので、視覚的な縦位置を微調整
-  transform-origin: center;
-}
-.p-contact-thanks__completed-text {
-  margin-top: var(--space-16);
-  line-height: var(--lh-body);
+  width: fit-content;
+  padding-bottom: var(--space-8);
+  border-bottom: 2px solid var(--color-accent);
 }
 
-// --- 自動返信の案内。confirm の notice と同形(accent左罫の注意ボックス)。
-//     ※3つ目の同型が出たら c-notice 抽出を検討(今はProject完結で重複許容) ---
-.p-contact-thanks__notice {
+
+.p-contact-thanks__completed-text {
   margin-top: var(--space-24);
-  padding: var(--space-16);
-  border: 1px solid var(--color-border);
-  border-left: 3px solid var(--color-accent);
-  border-radius: var(--radius-sm);
-  color: var(--color-text-muted);
+  line-height: var(--lh-body);
+}
+.p-contact-thanks__completed-text + .p-contact-thanks__completed-text {
+  margin-top: var(--space-16);
 }
 
 // --- 次のアクション ---
-.p-contact-thanks__next-title { font-size: var(--fs-h3); }
+.p-contact-thanks__next-title { 
+  font-size: var(--fs-h3); 
+}
 .p-contact-thanks__next-lead {
   margin-top: var(--space-8);
   color: var(--color-text-muted);

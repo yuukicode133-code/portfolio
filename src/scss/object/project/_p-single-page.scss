@@ -109,14 +109,6 @@
   }
 }
 
-// ===== セクション見出し(番号なし。c-section-title を流用)=====
-
-// ===== 概要(物語)=====
-.p-single__overview {
-  max-width: 42em;
-  margin-top: var(--space-40);
-}
-
 // ===== メタ情報(事実。dl:項目↔値。about / confirm と同じ作法)=====
 .p-single__meta {
   margin-top: var(--space-48);

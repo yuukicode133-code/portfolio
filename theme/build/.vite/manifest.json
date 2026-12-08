@@ -2000,7 +2000,7 @@
     "src": "../node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-700-normal.woff2"
   },
   "js/main.js": {
-    "file": "assets/main-BDmIWHqE.js",
+    "file": "assets/main-n8uMSPZi.js",
     "name": "main",
     "src": "js/main.js",
     "isEntry": true,
@@ -2511,7 +2511,7 @@
     ]
   },
   "scss/style.scss": {
-    "file": "assets/style-DOj13OIl.css",
+    "file": "assets/style-6QHI1adu.css",
     "name": "style",
     "names": [
       "style.css"

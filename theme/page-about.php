@@ -79,10 +79,10 @@
           </div>
 
           <div class="p-about__skill">
-            <span class="p-about__skill-en">CMS -修正前-</span>
+            <span class="p-about__skill-en">CMS</span>
             <h4 class="p-about__skill-name">WordPress・CMS</h4>
             <ul class="p-about__skill-list">
-              <li class="p-about__skill-item">PHPによるオリジナルテーマの作成ができます</li>
+              <li class="p-about__skill-item">静的サイトをPHPのオリジナルテーマへ移行し、このサイトとして公開しました</li>
               <li class="p-about__skill-item">ACFを活用した、更新しやすいサイト構築ができます</li>
               <li class="p-about__skill-item">Contact Form 7など主要プラグインの導入と設定ができます</li>
             </ul>
@@ -156,8 +156,8 @@
           <dd class="p-about__meta-desc">このサイトでは、伝えたいことを言葉で正直に届けることを軸にしました。<br>飾りで語るのではなく、テキストを主役に置き、デザインはそれを読みやすく支える役に徹しています。</dd>
         </div>
         <div class="p-about__meta-row">
-          <dt class="p-about__meta-term">challenge - 修正前 - </dt>
-          <dd class="p-about__meta-desc">このサイトではwp-env, スキーマの記述,turnstile,設計,</dd>
+          <dt class="p-about__meta-term">challenge </dt>
+          <dd class="p-about__meta-desc">このサイトではデザインカンプがない状態から、コンセプトと掲載する内容を決め、ページ構成まで組み立てることに初めて取り組みました。技術面では、色と文字サイズを値と役割の2層に分けたデザイントークンと、wp-envとViteを組み合わせたWordPressの開発環境を初めて導入しました。構造化データ（JSON-LD）は、Googleのガイドラインを確認しながらページごとに必要性を判断する形で、初めて本格的に実装しています。</dd>
         </div>
         <div class="p-about__meta-row">
           <dt class="p-about__meta-term">design</dt>
@@ -180,7 +180,7 @@
         </div>
         <div class="p-about__meta-row">
           <dt class="p-about__meta-term">term</dt>
-          <dd class="p-about__meta-desc">x日間で制作しました</dd>
+          <dd class="p-about__meta-desc">現在のバージョンは5月から作り始めて、約7ヶ月です。毎日ポートフォリオの自体の作業していたわけではないので、作業ログを数えると実働は約150日になります。最初は学習しながら作っていたので、前半はかなり時間がかかりました。</dd>
         </div>
       </dl>
       <div class="p-about__github">

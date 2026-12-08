@@ -5,56 +5,65 @@
 // ============================================================
 
 body {
-    font-family: var(--font-jp);
-    font-size: var(--fs-body);
-    line-height: var(--lh-body);
-    letter-spacing: var(--ls-body);
-    color: var(--color-text);
-    background-color: var(--color-bg-main);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-  
-  // 見出しは英字フォント基準(和文が混ざるケースはComponent層で個別指定)
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-en);
-    font-weight: var(--fw-normal);
-    line-height: var(--lh-heading);
-    letter-spacing: var(--ls-heading-sm);
-    // text-transform: capitalize は廃止
-    //   理由: 英字の固有名詞(WordPress等)の大文字運用を阻害するため
-    //         capitalize はComponent層で個別に指定する
-  }
-  
-  p {
-    // 本文の規定は body から継承される
-    // 段落間の余白は Layout/Component 層で個別指定
-  }
-  
-  a {
-    color: inherit;
-    text-decoration: none;
-    transition: color 0.35s ease;
+  font-family: var(--font-jp);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+  color: var(--color-text);
+  background-color: var(--color-bg-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body.is-scroll-locked {
+  overflow: hidden;
+}
 
-    @media (any-hover: hover) {
-      &:hover {
-        color: var(--color-accent);
-      }
+// 見出しは英字フォント基準(和文が混ざるケースはComponent層で個別指定)
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-en);
+  font-weight: var(--fw-normal);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading-sm);
+  // text-transform: capitalize は廃止
+  //   理由: 英字の固有名詞(WordPress等)の大文字運用を阻害するため
+  //         capitalize はComponent層で個別に指定する
+}
+
+p {
+  // 本文の規定は body から継承される
+  // 段落間の余白は Layout/Component 層で個別指定
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.35s ease;
+
+  @media (any-hover: hover) {
+    &:hover {
+      color: var(--color-accent);
     }
-
-    &:focus-visible {
-      outline: 2px solid var(--color-accent);
-      outline-offset: 3px;
-    }
-  }
-  
-  // リスト初期化(_base.scssから移動)
-  ul, ol {
-    padding: 0;
-    margin: 0;
-    list-style: none;
   }
 
-  span  {
-    cursor: default;
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
   }
+}
+
+// リスト初期化(_base.scssから移動)
+ul,
+ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+span {
+  cursor: default;
+}
