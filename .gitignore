@@ -1,8 +1,19 @@
+# 依存関係
 node_modules/
-dist/
+
+# ビルド成果物（npm run build で生成）
+theme/build/
+
+# AIツールの個人設定
 .claude.md
 .claudeignore
-.DS_Store
-package-lock.json
+
+# wp-env の個人用上書き設定
+.wp-env.override.json
+
+# エディタ・OS
 .vscode/
-.vscode/settings.json
+.DS_Store
+
+# ログ
+*.log
